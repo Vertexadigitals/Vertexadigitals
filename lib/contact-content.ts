@@ -16,7 +16,7 @@ export const contactFaqs: ContactFaq[] = [
   {
     question: "How quickly will you respond to my inquiry?",
     answer:
-      "Within 24 hours on any weekday, usually much sooner. If your project is urgent, mention that in the form and we'll prioritize getting back to you with next steps instead of placing you in the general queue.",
+      "Within 24–48 hours on any weekday, often sooner. If your project is urgent, mention that in the form and we'll prioritize getting back to you with next steps instead of placing you in the general queue.",
   },
   {
     question: "Do I need to know exactly what I need before reaching out?",

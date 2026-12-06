@@ -547,7 +547,7 @@ export const subServices: SubService[] = [
     meta: {
       title: "Next.js Development Agency",
       description:
-        "Next.js development for ambitious teams. App Router, React Server Components, and performance-critical web products. Built for US, UK, EU, and Australia markets.",
+        "Next.js development for ambitious teams. App Router, React Server Components, and fast web products for the US, UK, EU, and Australia.",
       keywords: [
         "Next.js development agency",
         "Next.js development services",
@@ -779,7 +779,7 @@ export const subServices: SubService[] = [
     meta: {
       title: "Webflow Development Agency",
       description:
-        "Webflow development for design-led teams wanting real site control. Custom builds, CMS setup, and Webflow migrations. Built for US, UK, EU, and Australia markets.",
+        "Webflow development for design-led teams that want real site control. Custom builds, CMS setup, and migrations for US, UK, EU, and AU brands.",
       keywords: [
         "Webflow development services",
         "Webflow developer",
@@ -1011,7 +1011,7 @@ export const subServices: SubService[] = [
     meta: {
       title: "Headless CMS Development Agency",
       description:
-        "Headless CMS development for ambitious content teams. Contentful, Sanity, and custom architecture for decoupled frontends. Built for US, UK, EU, and Australia markets.",
+        "Headless CMS development for ambitious content teams. Contentful, Sanity, and custom architecture for fast, decoupled frontends.",
       keywords: [
         "headless CMS development",
         "headless CMS agency",
@@ -1920,7 +1920,7 @@ export const subServices: SubService[] = [
     meta: {
       title: "React Native App Development",
       description:
-        "React Native development for ambitious teams. One codebase, iOS and Android, built for teams already working in React. Built for US, UK, EU, and Australia markets.",
+        "React Native development for ambitious teams. One codebase for iOS and Android, ideal for teams already working in React.",
       keywords: [
         "React Native development services",
         "React Native developer",
@@ -2145,7 +2145,7 @@ export const subServices: SubService[] = [
     meta: {
       title: "Flutter App Development Agency",
       description:
-        "Flutter development for ambitious brands. Pixel-perfect cross-platform mobile with custom UI from one Dart codebase. Built for US, UK, EU, and Australia markets.",
+        "Flutter app development for ambitious brands. Pixel-perfect cross-platform mobile apps with custom UI from a single Dart codebase.",
       keywords: [
         "Flutter app development services",
         "Flutter developer",
@@ -2371,7 +2371,7 @@ export const subServices: SubService[] = [
     meta: {
       title: "Cross-Platform App Development",
       description:
-        "Cross-platform app development for ambitious brands. React Native and Flutter, chosen to match your team and product. Built for US, UK, EU, and Australia markets.",
+        "Cross-platform app development for ambitious brands. React Native or Flutter, chosen to fit your team, your product, and your roadmap.",
       keywords: [
         "cross-platform app development",
         "cross-platform development agency",
@@ -3513,7 +3513,7 @@ export const subServices: SubService[] = [
     meta: {
       title: "E-commerce SEO Services",
       description:
-        "E-commerce SEO for ambitious catalog-scale brands. Category pages, faceted navigation, and product page optimization at volume. Built for US, UK, EU, and Australia markets.",
+        "E-commerce SEO for catalog-scale brands. Category pages, faceted navigation, and product page optimization at volume across global markets.",
       keywords: [
         "ecommerce SEO services",
         "ecommerce SEO agency",

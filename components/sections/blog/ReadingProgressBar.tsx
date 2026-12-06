@@ -35,7 +35,7 @@ export function ReadingProgressBar({ articleId }: { articleId: string }) {
 
   return (
     <div
-      className="sticky top-24 z-40 h-0.5 w-full bg-neutral-100"
+      className="sticky top-20 z-40 h-0.5 w-full bg-white/10 lg:top-24"
       role="progressbar"
       aria-valuenow={Math.round(progress)}
       aria-valuemin={0}
@@ -43,7 +43,7 @@ export function ReadingProgressBar({ articleId }: { articleId: string }) {
       aria-label="Reading progress"
     >
       <div
-        className="h-full bg-neutral-900 transition-[width] duration-150 ease-out"
+        className="h-full bg-linear-to-r from-(--fig-mid) to-white transition-[width] duration-150 ease-out"
         style={{ width: `${progress}%` }}
       />
     </div>

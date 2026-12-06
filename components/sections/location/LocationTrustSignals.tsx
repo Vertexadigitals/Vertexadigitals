@@ -1,4 +1,6 @@
-import { CheckCircle2 } from "lucide-react";
+import { Check } from "lucide-react";
+
+import { DarkSection } from "@/components/dark/kit";
 
 type LocationTrustSignalsProps = {
   city: string;
@@ -14,7 +16,6 @@ const currencyByRegion: Record<LocationTrustSignalsProps["regionShort"], string>
 
 export function LocationTrustSignals({ city, regionShort }: LocationTrustSignalsProps) {
   const currency = currencyByRegion[regionShort];
-
   const trustPoints = [
     "International data privacy compliance",
     "Native English communication",
@@ -24,35 +25,20 @@ export function LocationTrustSignals({ city, regionShort }: LocationTrustSignals
   ];
 
   return (
-    <section
-      aria-labelledby="location-trust-heading"
-      className="bg-neutral-50 px-6 py-20 sm:py-24 lg:py-32"
-    >
-      <div className="mx-auto max-w-7xl">
-        <h2
-          id="location-trust-heading"
-          className="max-w-2xl font-serif text-3xl font-medium tracking-tight text-black sm:text-4xl lg:text-5xl"
-        >
-          Built for {city} business standards
-        </h2>
-
-        <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {trustPoints.map((point) => (
-            <li
-              key={point}
-              className="flex items-center gap-3 rounded-xl border border-neutral-200/60 bg-white p-5"
-            >
-              <CheckCircle2
-                className="size-5 shrink-0 text-neutral-700"
-                aria-hidden="true"
-              />
-              <span className="text-sm font-medium text-neutral-700">
-                {point}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+    <DarkSection id="location-trust-heading" eyebrow="Standards" heading={`Built for ${city} business standards`}>
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        {trustPoints.map((point) => (
+          <li
+            key={point}
+            className="group flex items-center gap-3 rounded-full border border-white/12 bg-white/2 py-3 pr-5 pl-3 transition-colors duration-300 hover:border-white/30 lg:flex-col lg:items-start lg:rounded-[1.75rem] lg:p-6"
+          >
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-black">
+              <Check className="size-4" aria-hidden="true" />
+            </span>
+            <span className="text-sm text-neutral-200">{point}</span>
+          </li>
+        ))}
+      </ul>
+    </DarkSection>
   );
 }

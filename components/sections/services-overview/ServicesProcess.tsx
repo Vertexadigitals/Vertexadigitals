@@ -1,4 +1,9 @@
-import { SectionHeader } from "@/components/sections/SectionHeader";
+"use client";
+
+import { motion } from "framer-motion";
+
+import { DarkSection } from "@/components/dark/kit";
+import { revealUp, stagger } from "@/components/home/primitives";
 
 const supportingPoints = [
   "Every engagement is founder-led, regardless of which of the six services you're working with. It's why our estimates hold up, and why the people who scope your project are the same people accountable for its results.",
@@ -8,30 +13,40 @@ const supportingPoints = [
 
 export function ServicesProcess() {
   return (
-    <section
-      aria-labelledby="services-approach-heading"
-      className="bg-neutral-50 px-6 py-16 sm:py-20 lg:py-24"
+    <DarkSection
+      id="services-approach-heading"
+      eyebrow="How We Work"
+      heading="Our Approach Across All Services"
+      intro={
+        <p>
+          Every service we offer is judged by the same standard: does it move a
+          number that matters to your business. A beautifully designed website
+          that doesn&apos;t convert, or an ad campaign that burns budget without
+          tracking ROAS, isn&apos;t success by our definition, no matter how
+          polished it looks.
+        </p>
+      }
     >
-      <div className="mx-auto max-w-7xl">
-        <SectionHeader
-          headingId="services-approach-heading"
-          heading="Our Approach Across All Services"
-          subtext="Every service we offer is judged by the same standard: does it move a number that matters to your business. A beautifully designed website that doesn't convert, or an ad campaign that burns budget without tracking ROAS, isn't success by our definition, no matter how polished it looks."
-        />
-
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {supportingPoints.map((point, index) => (
-            <div
-              key={index}
-              className="rounded-xl border border-neutral-200/60 bg-white p-6"
-            >
-              <p className="text-sm leading-relaxed text-neutral-600">
-                {point}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+      <motion.ul
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.15 }}
+        variants={stagger}
+        className="grid gap-4 lg:grid-cols-3"
+      >
+        {supportingPoints.map((point, i) => (
+          <motion.li
+            key={i}
+            variants={revealUp}
+            className="group relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/2 p-8 transition-colors duration-500 hover:border-white/30"
+          >
+            <span className="text-7xl leading-none font-light text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.35)] transition-colors duration-500 group-hover:[-webkit-text-stroke:1px_var(--fig-mid)]">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <p className="mt-8 text-sm leading-relaxed text-neutral-400">{point}</p>
+          </motion.li>
+        ))}
+      </motion.ul>
+    </DarkSection>
   );
 }

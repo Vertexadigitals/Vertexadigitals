@@ -1,46 +1,27 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 import { whyVertexaDifferentiators } from "@/lib/about-content";
-import { fadeInUp, staggerContainer } from "@/lib/motion";
+import { NumberedPoints } from "@/components/dark/kit";
+import { Eyebrow, Reveal } from "@/components/home/primitives";
 
 export function WhyForeignClients() {
   return (
-    <section
-      aria-labelledby="why-foreign-clients-heading"
-      className="bg-white px-6 py-16 sm:py-20 lg:py-24"
-    >
-      <div className="mx-auto max-w-7xl">
-        <h2
-          id="why-foreign-clients-heading"
-          className="max-w-2xl font-serif text-3xl font-medium tracking-tight text-black sm:text-4xl lg:text-5xl"
-        >
-          Why We Only Work With International Clients
-        </h2>
-
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={staggerContainer}
-          className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-3"
-        >
-          {whyVertexaDifferentiators.map((item) => (
-            <motion.div
-              key={item.title}
-              variants={fadeInUp}
-              className="rounded-xl border border-neutral-200/60 bg-neutral-50 p-6 sm:p-8"
+    <section aria-labelledby="why-foreign-clients-heading" className="relative px-6 py-20 sm:py-28">
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <Reveal className="lg:sticky lg:top-32">
+            <Eyebrow>Our Focus</Eyebrow>
+            <h2
+              id="why-foreign-clients-heading"
+              className="mt-6 text-3xl leading-[1.08] font-light tracking-tight text-white sm:text-4xl lg:text-5xl"
             >
-              <h3 className="font-serif text-lg font-medium text-black">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-                {item.description}
-              </p>
-            </motion.div>
-          ))}
-        </motion.div>
+              Why We Only Work With International Clients
+            </h2>
+          </Reveal>
+        </div>
+        <NumberedPoints
+          className="lg:col-span-7"
+          columns={1}
+          points={whyVertexaDifferentiators.map((d) => ({ title: d.title, text: d.description }))}
+        />
       </div>
     </section>
   );

@@ -1,46 +1,67 @@
-import Link from "next/link";
+"use client";
 
-import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site-config";
+import { founders } from "@/lib/about-content";
+import { DarkHero } from "@/components/dark/kit";
+import { Orb } from "@/components/home/shapes";
+
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2);
+
+// Hero visual: the founders as four planets orbiting one core.
+function FoundersOrbit() {
+  return (
+    <div aria-hidden="true" className="relative mx-auto aspect-square w-full max-w-md">
+      <div className="absolute top-1/2 left-1/2 size-[70%] -translate-1/2 rounded-full bg-(--fig-glow) opacity-20 blur-[90px]" />
+      <div className="absolute inset-[10%] rounded-full border border-white/10" />
+      <Orb className="absolute top-1/2 left-1/2 size-[32%] -translate-1/2" />
+      <div className="absolute inset-[10%] animate-spin-slower motion-reduce:animate-none">
+        {founders.map((founder, i) => {
+          const angle = (i / founders.length) * Math.PI * 2 - Math.PI / 4;
+          return (
+            <div
+              key={founder.name}
+              className="absolute -translate-1/2"
+              style={{ left: `${50 + 50 * Math.cos(angle)}%`, top: `${50 + 50 * Math.sin(angle)}%` }}
+            >
+              <div className="flex animate-spin-slower flex-col items-center gap-2 [animation-direction:reverse] motion-reduce:animate-none">
+                <span className="flex size-16 items-center justify-center rounded-full border border-white/25 bg-black/80 text-sm font-light tracking-widest text-white shadow-[0_0_30px_-6px_rgba(16,185,129,0.6)] backdrop-blur-md">
+                  {initials(founder.name)}
+                </span>
+                <span className="text-[10px] tracking-[0.2em] whitespace-nowrap text-neutral-400 uppercase">
+                  {founder.name.split(" ")[0]}
+                </span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export function AboutHero() {
   return (
-    <section
-      aria-labelledby="about-hero-heading"
-      className="px-6 pt-12 pb-20 text-center md:pt-16 md:pb-28"
-    >
-      <div className="mx-auto max-w-3xl">
-        <p className="text-xs font-semibold tracking-[0.2em] text-neutral-500 uppercase">
-          About Vertexa Marketing
+    <DarkHero
+      id="about-hero-heading"
+      eyebrow="About Vertexa Marketing"
+      title="Building the Agency We Wanted to Hire"
+      description={
+        <p>
+          We&apos;re four founders who got tired of watching good client work
+          get diluted by agency overhead — so we built the agency we&apos;d
+          actually want to hire ourselves.
         </p>
-        <h1
-          id="about-hero-heading"
-          className="mt-4 font-serif text-4xl leading-tight font-medium tracking-tight text-black sm:text-5xl lg:text-6xl"
-        >
-          Building the Agency We Wanted to Hire
-        </h1>
-        <p className="mt-6 text-base text-neutral-600 sm:text-lg lg:text-xl">
-          We&apos;re four founders who got tired of watching good client
-          work get diluted by agency overhead — so we built the agency
-          we&apos;d actually want to hire ourselves.
-        </p>
-
-        <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <Button
-            render={<Link href={siteConfig.cta.href} />}
-            className="rounded-full bg-black px-7 py-3.5 text-white hover:bg-neutral-800"
-          >
-            {siteConfig.cta.label}
-          </Button>
-          <Button
-            render={<Link href="/services" />}
-            variant="outline"
-            className="rounded-full border-2 border-black bg-transparent px-7 py-3.5 text-black hover:bg-black hover:text-white"
-          >
-            Explore Services
-          </Button>
-        </div>
-      </div>
-    </section>
+      }
+      actions={[
+        { label: siteConfig.cta.label, href: siteConfig.cta.href },
+        { label: "Explore Services", href: "/services" },
+      ]}
+      visual={<FoundersOrbit />}
+    />
   );
 }

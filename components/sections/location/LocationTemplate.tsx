@@ -43,6 +43,7 @@ export function LocationTemplate({ data }: LocationTemplateProps) {
         eyebrow={data.hero.eyebrow}
         h1={data.hero.h1}
         subheadline={data.hero.subheadline}
+        city={data.city}
       />
       <LocationWhyThisCity
         h2={data.whyThisCity.h2}

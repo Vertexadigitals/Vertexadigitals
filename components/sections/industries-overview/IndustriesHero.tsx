@@ -1,23 +1,48 @@
-import Link from "next/link";
+"use client";
 
-import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site-config";
+import { industries } from "@/lib/industries-content";
+import { industryIcon } from "@/lib/industry-icons";
+import { DarkHero } from "@/components/dark/kit";
+import { Orb } from "@/components/home/shapes";
+
+// Hero visual: the eight industries orbiting one core.
+function IndustriesOrbit() {
+  return (
+    <div aria-hidden="true" className="relative mx-auto aspect-square w-full max-w-md">
+      <div className="absolute top-1/2 left-1/2 size-[70%] -translate-1/2 rounded-full bg-(--fig-glow) opacity-20 blur-[90px]" />
+      <div className="absolute inset-[6%] rounded-full border border-white/10" />
+      <div className="absolute inset-[26%] rounded-full border border-dashed border-white/15" />
+      <Orb className="absolute top-1/2 left-1/2 size-[30%] -translate-1/2" />
+      <div className="absolute inset-[6%] animate-spin-slower motion-reduce:animate-none">
+        {industries.map((industry, i) => {
+          const Icon = industryIcon(industry.icon);
+          const angle = (i / industries.length) * Math.PI * 2 - Math.PI / 2;
+          return (
+            <span
+              key={industry.slug}
+              className="absolute flex size-12 -translate-1/2 items-center justify-center rounded-full border border-white/20 bg-black/80 text-white shadow-[0_0_26px_-6px_rgba(16,185,129,0.6)]"
+              style={{ left: `${50 + 50 * Math.cos(angle)}%`, top: `${50 + 50 * Math.sin(angle)}%` }}
+            >
+              <span className="animate-spin-slower [animation-direction:reverse] motion-reduce:animate-none">
+                <Icon className="size-5" />
+              </span>
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export function IndustriesHero() {
   return (
-    <section
-      aria-labelledby="industries-hero-heading"
-      className="px-6 pt-12 pb-20 md:pt-16 md:pb-28"
-    >
-      <div className="mx-auto max-w-4xl text-center">
-        <h1
-          id="industries-hero-heading"
-          className="mt-6 font-serif text-4xl leading-tight font-medium tracking-tight text-black sm:text-5xl lg:text-6xl"
-        >
-          Digital Agency Specialization by Industry
-        </h1>
-
-        <p className="mx-auto mt-6 max-w-2xl text-base text-neutral-600 sm:text-lg lg:text-xl">
+    <DarkHero
+      id="industries-hero-heading"
+      eyebrow="Industries"
+      title="Digital Agency Specialization by Industry"
+      description={
+        <p>
           We&apos;ve built genuine pattern recognition across eight industries —
           the specific challenges, terminology, and buyer behavior that make
           a generic playbook fall short. Each industry page below reflects
@@ -25,16 +50,12 @@ export function IndustriesHero() {
           service description repeated with a different industry name
           swapped in.
         </p>
-
-        <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <Button
-            render={<Link href={siteConfig.cta.href} />}
-            className="rounded-full bg-black px-7 py-3.5 text-white hover:bg-neutral-800"
-          >
-            {siteConfig.cta.label}
-          </Button>
-        </div>
-      </div>
-    </section>
+      }
+      actions={[
+        { label: siteConfig.cta.label, href: siteConfig.cta.href },
+        { label: "Our Services", href: "/services" },
+      ]}
+      visual={<IndustriesOrbit />}
+    />
   );
 }

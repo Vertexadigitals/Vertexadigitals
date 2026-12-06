@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 // Shared 3D-style primitives for the home page. Colours come from the
-// --fig-* variables HomeShell sets, so every shape re-tints in one place.
+// --fig-* variables DarkShell sets, so every shape re-tints in one place.
 
 /** Lit chrome sphere: hot highlight top-left, falling into shadow. */
 export const SPHERE_FILL =

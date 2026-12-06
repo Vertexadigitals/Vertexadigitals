@@ -35,16 +35,16 @@ export function TableOfContents({ items }: TableOfContentsProps) {
   }
 
   const list = (
-    <ul className="flex flex-col gap-2.5">
+    <ul className="flex flex-col gap-3 border-l border-white/10">
       {items.map((item) => (
         <li key={item.anchor}>
           <button
             type="button"
             onClick={() => handleClick(item.anchor)}
-            className={`text-left text-sm transition-colors ${
+            className={`-ml-px border-l-2 pl-4 text-left text-sm transition-colors ${
               activeAnchor === item.anchor
-                ? "font-medium text-neutral-900"
-                : "text-neutral-500 hover:text-neutral-900"
+                ? "border-white text-white"
+                : "border-transparent text-neutral-500 hover:text-white"
             }`}
           >
             {item.text}
@@ -57,8 +57,8 @@ export function TableOfContents({ items }: TableOfContentsProps) {
   return (
     <div>
       {/* Mobile: collapsible */}
-      <details className="mb-8 rounded-xl border border-neutral-200/60 bg-neutral-50 p-5 lg:hidden">
-        <summary className="cursor-pointer text-sm font-medium text-neutral-900">
+      <details className="mb-8 rounded-[1.5rem] border border-white/12 bg-white/3 p-5 lg:hidden">
+        <summary className="cursor-pointer text-sm font-medium text-white">
           Table of Contents
         </summary>
         <div className="mt-4">{list}</div>
@@ -67,7 +67,7 @@ export function TableOfContents({ items }: TableOfContentsProps) {
       {/* Desktop: sticky sidebar — outer div is the grid cell (stretches to article height),
           inner div sticks within that tall containing block */}
       <div className="sticky top-32 hidden lg:block">
-        <p className="mb-4 text-xs font-semibold tracking-widest text-neutral-500 uppercase">
+        <p className="mb-5 text-[11px] tracking-[0.22em] text-neutral-500 uppercase">
           On this page
         </p>
         {list}

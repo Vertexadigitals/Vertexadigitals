@@ -44,30 +44,30 @@ function cwvStyles(status: CwvStatus) {
   switch (status) {
     case "good":
       return {
-        value: "text-green-600",
-        badge: "bg-green-50 text-green-700 border-green-200",
-        border: "border-green-200 bg-green-50/30",
+        value: "text-green-400",
+        badge: "bg-green-500/10 text-green-300 border-green-500/30",
+        border: "border-green-500/30 bg-green-500/5",
         label: "Good",
       };
     case "needs-improvement":
       return {
-        value: "text-yellow-600",
-        badge: "bg-yellow-50 text-yellow-700 border-yellow-200",
-        border: "border-yellow-200 bg-yellow-50/30",
+        value: "text-yellow-400",
+        badge: "bg-yellow-500/10 text-yellow-300 border-yellow-500/30",
+        border: "border-yellow-500/30 bg-yellow-500/5",
         label: "Improve",
       };
     case "poor":
       return {
-        value: "text-red-600",
-        badge: "bg-red-50 text-red-700 border-red-200",
-        border: "border-red-200 bg-red-50/30",
+        value: "text-red-400",
+        badge: "bg-red-500/10 text-red-300 border-red-500/30",
+        border: "border-red-500/30 bg-red-500/5",
         label: "Poor",
       };
     default:
       return {
-        value: "text-neutral-400",
-        badge: "bg-neutral-100 text-neutral-500 border-neutral-200",
-        border: "border-neutral-200 bg-white",
+        value: "text-neutral-500",
+        badge: "bg-white/8 text-neutral-400 border-white/15",
+        border: "border-white/15 bg-white/3",
         label: "N/A",
       };
   }
@@ -76,13 +76,13 @@ function cwvStyles(status: CwvStatus) {
 function impactStyles(impact: ImpactLevel) {
   switch (impact) {
     case "critical":
-      return { badge: "bg-red-50 text-red-700 border-red-200", label: "Critical" };
+      return { badge: "bg-red-500/10 text-red-300 border-red-500/30", label: "Critical" };
     case "high":
-      return { badge: "bg-orange-50 text-orange-700 border-orange-200", label: "High" };
+      return { badge: "bg-orange-500/10 text-orange-300 border-orange-500/30", label: "High" };
     case "medium":
-      return { badge: "bg-yellow-50 text-yellow-700 border-yellow-200", label: "Medium" };
+      return { badge: "bg-yellow-500/10 text-yellow-300 border-yellow-500/30", label: "Medium" };
     case "low":
-      return { badge: "bg-blue-50 text-blue-700 border-blue-200", label: "Low" };
+      return { badge: "bg-blue-500/10 text-blue-300 border-blue-500/30", label: "Low" };
   }
 }
 
@@ -119,7 +119,7 @@ function CwvCard({
     >
       {/* Header row */}
       <div className="flex items-center justify-between gap-1">
-        <span className="text-xs font-bold tracking-widest text-neutral-500 uppercase">
+        <span className="text-xs font-bold tracking-widest text-neutral-400 uppercase">
           {meta.abbr}
         </span>
         <span className={`rounded-full border px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider ${s.badge}`}>
@@ -133,10 +133,10 @@ function CwvCard({
       </p>
 
       {/* Labels */}
-      <p className="mt-2 text-[11px] font-semibold text-neutral-700 leading-tight">
+      <p className="mt-2 text-[11px] font-semibold text-neutral-200 leading-tight">
         {meta.full}
       </p>
-      <p className="mt-0.5 text-[10px] leading-snug text-neutral-400">
+      <p className="mt-0.5 text-[10px] leading-snug text-neutral-500">
         {meta.description}
       </p>
     </div>
@@ -149,7 +149,7 @@ function IssueRow({ issue }: { issue: AuditResult["issues"][number] }) {
   const s = impactStyles(issue.impact as ImpactLevel);
 
   return (
-    <li className="flex gap-3 py-4 border-b border-neutral-100 last:border-0 last:pb-0 first:pt-0">
+    <li className="flex gap-3 py-4 border-b border-white/10 last:border-0 last:pb-0 first:pt-0">
       <ImpactIcon impact={issue.impact as ImpactLevel} />
 
       <div className="flex-1 min-w-0">
@@ -159,12 +159,12 @@ function IssueRow({ issue }: { issue: AuditResult["issues"][number] }) {
             <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${s.badge}`}>
               {s.label}
             </span>
-            <span className="text-sm font-semibold text-neutral-900">
+            <span className="text-sm font-semibold text-white">
               {issue.title}
             </span>
           </div>
           {issue.displayValue && (
-            <span className="shrink-0 rounded bg-neutral-100 px-2 py-0.5 text-[11px] font-medium tabular-nums text-neutral-500">
+            <span className="shrink-0 rounded bg-white/8 px-2 py-0.5 text-[11px] font-light tabular-nums text-neutral-400">
               {issue.displayValue}
             </span>
           )}
@@ -172,8 +172,8 @@ function IssueRow({ issue }: { issue: AuditResult["issues"][number] }) {
 
         {/* Fix */}
         {issue.howToFix && (
-          <p className="mt-2 text-xs leading-relaxed text-neutral-600">
-            <span className="font-semibold text-neutral-800">Fix: </span>
+          <p className="mt-2 text-xs leading-relaxed text-neutral-300">
+            <span className="font-semibold text-white">Fix: </span>
             {issue.howToFix}
           </p>
         )}
@@ -194,7 +194,7 @@ function IssueGroup({
   if (issues.length === 0) return null;
   return (
     <div>
-      <h3 className="mb-1 text-[11px] font-bold tracking-widest text-neutral-400 uppercase">
+      <h3 className="mb-1 text-[11px] font-bold tracking-widest text-neutral-500 uppercase">
         {label}
       </h3>
       <ul>
@@ -235,18 +235,18 @@ export function AuditResults({ result }: AuditResultsProps) {
     <div className="space-y-5">
 
       {/* ── Core Web Vitals ──────────────────────────────────────────── */}
-      <div className="rounded-2xl border border-neutral-200/60 bg-white p-6 sm:p-8">
+      <div className="rounded-[2rem] border border-white/12 bg-white/3 p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="font-serif text-xl font-medium text-neutral-900">
+            <h2 className="font-sans text-xl font-light text-white">
               Core Web Vitals
             </h2>
-            <p className="mt-0.5 text-sm text-neutral-500">
+            <p className="mt-0.5 text-sm text-neutral-400">
               Google ranking signals — measured on mobile.
             </p>
           </div>
           {cwvPoorCount > 0 && (
-            <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-700">
+            <span className="rounded-full bg-red-500/10 px-3 py-1 text-xs font-semibold text-red-300">
               {cwvPoorCount} metric{cwvPoorCount !== 1 ? "s" : ""} need attention
             </span>
           )}
@@ -259,7 +259,7 @@ export function AuditResults({ result }: AuditResultsProps) {
         </div>
 
         {/* CWV legend */}
-        <div className="mt-4 flex flex-wrap gap-4 border-t border-neutral-100 pt-4">
+        <div className="mt-4 flex flex-wrap gap-4 border-t border-white/10 pt-4">
           {[
             { color: "bg-green-500", label: "Good" },
             { color: "bg-yellow-500", label: "Needs Improvement" },
@@ -267,7 +267,7 @@ export function AuditResults({ result }: AuditResultsProps) {
           ].map((item) => (
             <div key={item.label} className="flex items-center gap-1.5">
               <span className={`size-2 rounded-full ${item.color}`} />
-              <span className="text-[11px] text-neutral-500">{item.label}</span>
+              <span className="text-[11px] text-neutral-400">{item.label}</span>
             </div>
           ))}
         </div>
@@ -275,13 +275,13 @@ export function AuditResults({ result }: AuditResultsProps) {
 
       {/* ── Issues ───────────────────────────────────────────────────── */}
       {allIssues.length > 0 && (
-        <div className="rounded-2xl border border-neutral-200/60 bg-white p-6 sm:p-8">
+        <div className="rounded-[2rem] border border-white/12 bg-white/3 p-6 sm:p-8">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 className="font-serif text-xl font-medium text-neutral-900">
+              <h2 className="font-sans text-xl font-light text-white">
                 Issues &amp; Recommendations
               </h2>
-              <p className="mt-0.5 text-sm text-neutral-500">
+              <p className="mt-0.5 text-sm text-neutral-400">
                 {allIssues.length} issue{allIssues.length !== 1 ? "s" : ""} found
                 {urgentCount > 0 && ` — ${urgentCount} require immediate attention`}
               </p>
@@ -290,22 +290,22 @@ export function AuditResults({ result }: AuditResultsProps) {
             {/* Impact summary pills */}
             <div className="flex flex-wrap gap-2">
               {critical.length > 0 && (
-                <span className="rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold text-red-700">
+                <span className="rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-xs font-semibold text-red-300">
                   {critical.length} Critical
                 </span>
               )}
               {high.length > 0 && (
-                <span className="rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-700">
+                <span className="rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1 text-xs font-semibold text-orange-300">
                   {high.length} High
                 </span>
               )}
               {medium.length > 0 && (
-                <span className="rounded-full border border-yellow-200 bg-yellow-50 px-3 py-1 text-xs font-semibold text-yellow-700">
+                <span className="rounded-full border border-yellow-500/30 bg-yellow-500/10 px-3 py-1 text-xs font-semibold text-yellow-300">
                   {medium.length} Medium
                 </span>
               )}
               {low.length > 0 && (
-                <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                <span className="rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-300">
                   {low.length} Low
                 </span>
               )}
@@ -322,16 +322,16 @@ export function AuditResults({ result }: AuditResultsProps) {
       )}
 
       {/* ── CTA banner ───────────────────────────────────────────────── */}
-      <div className="overflow-hidden rounded-2xl bg-neutral-900">
+      <div className="overflow-hidden rounded-[2rem] border border-white/12 bg-linear-to-br from-white/6 to-white/2">
         <div className="flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div className="max-w-lg">
-            <p className="text-xs font-semibold tracking-widest text-neutral-400 uppercase">
+            <p className="text-xs font-semibold tracking-widest text-neutral-500 uppercase">
               Next Step
             </p>
-            <h2 className="mt-2 font-serif text-2xl font-medium text-white">
+            <h2 className="mt-2 font-sans text-2xl font-light text-white">
               Let&apos;s fix your website together.
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-neutral-400">
+            <p className="mt-2 text-sm leading-relaxed text-neutral-500">
               Your site scored{" "}
               <span className="font-semibold text-white">
                 {result.overallScore}/100
@@ -346,14 +346,14 @@ export function AuditResults({ result }: AuditResultsProps) {
           <div className="flex shrink-0 flex-col gap-3 sm:items-end">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-neutral-900 transition-colors hover:bg-neutral-100"
+              className="rounded-full bg-white text-black hover:bg-neutral-200 inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold transition-colors"
             >
               Get a Free Improvement Plan
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
             <Link
               href="/services"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-neutral-700 px-6 py-3 text-sm font-medium text-neutral-300 transition-colors hover:border-neutral-500 hover:text-white"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-light text-neutral-300 transition-colors hover:border-white/50 hover:text-white"
             >
               View Our Services
             </Link>
@@ -361,15 +361,15 @@ export function AuditResults({ result }: AuditResultsProps) {
         </div>
 
         {/* Stat strip */}
-        <div className="grid grid-cols-3 divide-x divide-neutral-800 border-t border-neutral-800">
+        <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10">
           {[
             { value: "15+", label: "Years of experience" },
             { value: "200+", label: "Sites optimised" },
             { value: "48h", label: "Avg. response time" },
           ].map((stat) => (
             <div key={stat.label} className="px-4 py-4 text-center sm:px-6">
-              <p className="font-serif text-xl font-medium text-white">{stat.value}</p>
-              <p className="mt-0.5 text-[11px] text-neutral-500">{stat.label}</p>
+              <p className="font-sans text-xl font-light text-white">{stat.value}</p>
+              <p className="mt-0.5 text-[11px] text-neutral-400">{stat.label}</p>
             </div>
           ))}
         </div>

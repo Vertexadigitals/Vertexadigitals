@@ -90,8 +90,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "performance-marketing-playbook-2026",
     title: "Performance Marketing in 2026: The Complete Playbook",
+    seoTitle: "Performance Marketing Playbook 2026",
     metaDescription:
-      "Comprehensive guide to performance marketing in 2026. Strategies, channels, metrics, and tactics for measurable ROI across Google Ads, Meta, LinkedIn, and TikTok. Built for ambitious global brands.",
+      "The 2026 performance marketing playbook: channels, metrics, and tactics for measurable ROI across Google Ads, Meta, LinkedIn, and TikTok.",
     excerpt:
       "A deep-dive into performance marketing strategy for 2026 — channels, measurement, AI integration, and the tactics that actually drive ROI in today's landscape.",
     publishDate: "2026-06-25",
@@ -560,7 +561,7 @@ export const blogPosts: BlogPost[] = [
     title: "How to Choose a Web Development Agency: 12-Point Checklist",
     seoTitle: "Choosing a Web Dev Agency: 12-Point Checklist",
     metaDescription:
-      "A practical 12-point checklist for evaluating web development agencies — red flags, discovery call questions, pricing models, and how to avoid a costly hiring mistake.",
+      "A practical 12-point checklist for evaluating web development agencies — red flags, discovery questions, pricing models, and costly mistakes to avoid.",
     excerpt:
       "Choosing the wrong web development agency can cost six to twelve months and a full rebuild. Here's the exact checklist to evaluate one properly before you sign.",
     publishDate: "2026-06-25",
@@ -1011,7 +1012,7 @@ export const blogPosts: BlogPost[] = [
     title: "How Much Does a Website Cost in 2026? Real Pricing Breakdown",
     seoTitle: "Website Cost in 2026: Real Pricing Breakdown",
     metaDescription:
-      "An honest breakdown of website costs in 2026 — pricing by site type, what actually drives the number up or down, hidden costs, and real ranges from marketing sites to custom platforms.",
+      "An honest breakdown of website costs in 2026 — pricing by site type, what drives the number up or down, hidden costs, and real price ranges.",
     excerpt:
       "Website pricing varies wildly because the question itself is incomplete. Here's the honest breakdown of what actually drives cost, by site type, with real ranges.",
     publishDate: "2026-06-25",
@@ -1438,8 +1439,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "technical-seo-audit-checklist-2026",
     title: "Technical SEO Audit: 47-Point Checklist for 2026",
+    seoTitle: "Technical SEO Audit Checklist 2026: 47 Points",
     metaDescription:
-      "A complete 47-point technical SEO audit checklist for 2026 — crawlability, site architecture, Core Web Vitals, mobile, schema, international SEO, security, and internal linking, with real tools and a priority order.",
+      "A 47-point technical SEO audit checklist for 2026 — crawlability, architecture, Core Web Vitals, schema, international SEO, and a clear priority order.",
     excerpt:
       "Technical SEO is the foundation everything else gets built on. Here's the complete 47-point checklist we use to audit a site, organized by category, with the tools to test each one.",
     publishDate: "2026-06-25",
@@ -1874,7 +1876,7 @@ export const blogPosts: BlogPost[] = [
     title: "International SEO: Ranking in the US, UK, EU, and Australia",
     seoTitle: "International SEO: US, UK, EU & Australia",
     metaDescription:
-      "A practical international SEO guide for ranking across the US, UK, EU, and Australia — hreflang vs. ccTLDs vs. subdomains, market-specific considerations, localization, and link building per region.",
+      "A practical guide to ranking across the US, UK, EU, and Australia — hreflang, ccTLDs vs. subfolders, localization, and link building per region.",
     excerpt:
       "Ranking in one country is a known problem. Ranking across the US, UK, EU, and Australia simultaneously requires a genuinely different framework — here's how to build it correctly.",
     publishDate: "2026-06-25",
@@ -2719,7 +2721,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "mobile-app-development-cost-2026",
     title: "Mobile App Development Cost 2026: iOS, Android & Cross-Platform Pricing Explained",
-    seoTitle: "Mobile App Cost 2026: iOS, Android & Cross-Platform",
+    seoTitle: "Mobile App Development Cost in 2026",
     metaDescription:
       "How much does mobile app development cost in 2026? Real pricing for iOS, Android, React Native, and Flutter apps — with cost breakdowns and money-saving tips.",
     excerpt:
@@ -3062,9 +3064,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "brand-identity-strategy-startups",
     title: "Brand Identity Strategy for Ambitious Startups: How to Build a Brand That Scales",
-    seoTitle: "Brand Identity Strategy for Startups That Scale",
+    seoTitle: "Brand Identity Strategy for Startups",
     metaDescription:
-      "The complete brand identity strategy guide for ambitious startups. Learn how to build a scalable brand — from positioning to visual identity to voice and design systems.",
+      "A brand identity strategy guide for ambitious startups — how to build a scalable brand, from positioning and visual identity to voice and design systems.",
     excerpt:
       "A practical guide to building a brand identity that scales with your startup — from strategy and positioning through visual identity, voice, and the design system that holds it all together.",
     publishDate: "2026-07-12",
@@ -3373,9 +3375,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "shopify-vs-custom-ecommerce-development",
     title: "Shopify vs Custom Development: Which Is Right for Your Ecommerce Brand in 2026?",
-    seoTitle: "Shopify vs Custom Ecommerce Development in 2026",
+    seoTitle: "Shopify vs Custom Ecommerce Development 2026",
     metaDescription:
-      "Shopify or custom ecommerce development? A clear comparison of cost, control, scale, and flexibility — so you can make the right platform decision for your brand.",
+      "Shopify or custom ecommerce development? A clear comparison of cost, control, scale, and flexibility to help you choose the right platform.",
     excerpt:
       "A clear-eyed comparison of Shopify and custom ecommerce development for 2026 — when each one is actually the right choice, what Shopify Plus changes, when headless commerce makes sense, and how to think about total cost of ownership.",
     publishDate: "2026-07-14",

@@ -39,6 +39,7 @@ function buildEntries(): Entry[] {
       priority: 0.5,
     },
     { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/audit", changeFrequency: "monthly", priority: 0.7 },
   ];
 
   const serviceEntries: Entry[] = siteConfig.services.map((service) => ({

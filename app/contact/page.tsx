@@ -17,7 +17,7 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata: Metadata = generateSeoMetadata({
   title: "Contact Us — Start Your Project",
   description:
-    "Get in touch with Vertexa Marketing. Tell us about your project — web development, mobile apps, SEO, paid ads, branding, or content. We respond within 24 hours.",
+    "Contact Vertexa Marketing about web development, mobile apps, SEO, paid ads, branding, or content. Tell us about your project — we reply within 24–48 hours.",
   canonical: "/contact",
   keywords: [
     "contact vertexa marketing",

@@ -1,6 +1,6 @@
 import { Clock } from "lucide-react";
 
-import { SectionHeader } from "@/components/sections/SectionHeader";
+import { DarkSection, NumberedPoints, ToolChips } from "@/components/dark/kit";
 
 type LocationTimezoneProps = {
   h2: string;
@@ -9,59 +9,25 @@ type LocationTimezoneProps = {
   communicationTools: string[];
 };
 
-export function LocationTimezone({
-  h2,
-  paragraphs,
-  overlapHours,
-  communicationTools,
-}: LocationTimezoneProps) {
+export function LocationTimezone({ h2, paragraphs, overlapHours, communicationTools }: LocationTimezoneProps) {
   const [anchor, ...supporting] = paragraphs;
-
   return (
-    <section
-      aria-labelledby="location-timezone-heading"
-      className="bg-neutral-50 px-6 py-20 sm:py-24 lg:py-32"
-    >
-      <div className="mx-auto max-w-7xl">
-        <SectionHeader
-          headingId="location-timezone-heading"
-          heading={h2}
-          subtext={anchor}
-        />
-
-        <div className="mx-auto mb-10 flex max-w-3xl flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-center">
-          <div className="flex flex-1 items-start gap-3 rounded-lg border-l-4 border-neutral-900 bg-white p-6">
-            <Clock className="mt-0.5 size-5 shrink-0 text-neutral-900" aria-hidden="true" />
-            <p className="text-sm leading-relaxed text-neutral-700">
-              {overlapHours}
-            </p>
+    <DarkSection id="location-timezone-heading" eyebrow="Time Zones" heading={h2} intro={<p>{anchor}</p>}>
+      <div className="grid gap-6 lg:grid-cols-12">
+        <div className="relative overflow-hidden rounded-[1.75rem] border border-white/15 bg-white/4 p-7 lg:col-span-5">
+          <span className="flex size-12 items-center justify-center rounded-full bg-white text-black">
+            <Clock className="size-5" aria-hidden="true" />
+          </span>
+          <p className="mt-6 text-xs tracking-[0.22em] text-neutral-500 uppercase">Overlap window</p>
+          <p className="mt-2 text-lg leading-relaxed font-light text-white">{overlapHours}</p>
+          <p className="mt-8 text-xs tracking-[0.22em] text-neutral-500 uppercase">How we stay in touch</p>
+          <div className="mt-4">
+            <ToolChips tools={communicationTools} />
           </div>
-
-          <ul className="flex flex-wrap justify-center gap-3">
-            {communicationTools.map((tool) => (
-              <li
-                key={tool}
-                className="rounded-full border border-neutral-200/60 bg-white px-4 py-2 text-sm text-neutral-700"
-              >
-                {tool}
-              </li>
-            ))}
-          </ul>
         </div>
-
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {supporting.map((paragraph, index) => (
-            <div
-              key={index}
-              className="rounded-xl border border-neutral-200/60 bg-white p-6"
-            >
-              <p className="text-sm leading-relaxed text-neutral-600">
-                {paragraph}
-              </p>
-            </div>
-          ))}
-        </div>
+        <NumberedPoints className="lg:col-span-7"
+          columns={1} points={supporting.map((text) => ({ text }))} />
       </div>
-    </section>
+    </DarkSection>
   );
 }

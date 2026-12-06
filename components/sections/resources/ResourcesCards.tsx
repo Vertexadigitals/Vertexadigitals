@@ -1,7 +1,12 @@
+"use client";
+
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 
 import type { ResourcesHubContent } from "@/lib/resources-content";
+import { revealUp, stagger } from "@/components/home/primitives";
+import { Orb } from "@/components/home/shapes";
 
 type ResourcesCardsProps = {
   cards: ResourcesHubContent["cards"];
@@ -9,31 +14,43 @@ type ResourcesCardsProps = {
 
 export function ResourcesCards({ cards }: ResourcesCardsProps) {
   return (
-    <section aria-labelledby="resources-cards-heading" className="bg-neutral-50 px-6 py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-5xl">
-        <h2 id="resources-cards-heading" className="sr-only">
-          Resources
-        </h2>
-
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {cards.map((card) => (
+    <section aria-labelledby="resources-cards-heading" className="relative px-6 pb-20">
+      <h2 id="resources-cards-heading" className="sr-only">
+        Resources
+      </h2>
+      <motion.ul
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={stagger}
+        className="mx-auto grid max-w-6xl grid-cols-1 gap-4 sm:grid-cols-2"
+      >
+        {cards.map((card, i) => (
+          <motion.li key={card.href} variants={revealUp}>
             <Link
-              key={card.href}
               href={card.href}
-              className="group flex flex-col rounded-xl border border-neutral-200/60 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-10"
+              className="group relative isolate flex h-full min-h-80 flex-col justify-between overflow-hidden rounded-[2rem] border border-white/12 bg-white/3 p-8 transition-colors duration-500 hover:border-white/30 sm:p-10"
             >
-              <h3 className="font-serif text-xl font-medium text-black">{card.title}</h3>
-              <p className="mt-3 flex-1 text-base leading-relaxed text-neutral-600">
-                {card.description}
-              </p>
-              <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-black transition-colors group-hover:text-neutral-700">
-                {card.linkLabel}
-                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              <Orb
+                className={`absolute -right-20 -bottom-20 -z-10 size-64 transition-transform duration-700 group-hover:-translate-x-4 group-hover:-translate-y-4 ${i ? "opacity-50" : "opacity-80"}`}
+              />
+              <span className="text-xs tracking-[0.22em] text-neutral-500 uppercase">
+                {String(i + 1).padStart(2, "0")}
               </span>
+              <div>
+                <h3 className="text-3xl font-light text-white">{card.title}</h3>
+                <p className="mt-4 max-w-md text-sm leading-relaxed text-neutral-400 sm:text-base">{card.description}</p>
+                <span className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-white">
+                  <span className="border-b border-white/30 pb-0.5 transition-colors group-hover:border-white">
+                    {card.linkLabel}
+                  </span>
+                  <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" aria-hidden="true" />
+                </span>
+              </div>
             </Link>
-          ))}
-        </div>
-      </div>
+          </motion.li>
+        ))}
+      </motion.ul>
     </section>
   );
 }

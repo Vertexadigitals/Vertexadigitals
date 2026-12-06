@@ -41,7 +41,7 @@ export function FinalCTA() {
           <motion.p variants={revealUp} className="mt-6 max-w-md text-sm leading-relaxed text-neutral-400 sm:text-base">
             Tell us about your project. Whether you have a clear scope or
             you&apos;re still exploring possibilities, we&apos;ll respond within
-            24 hours with thoughtful next steps. No sales pressure — just a
+            24–48 hours with thoughtful next steps. No sales pressure — just a
             conversation about what&apos;s possible.
           </motion.p>
           <motion.div variants={revealUp} className="mt-9 flex flex-wrap gap-4">

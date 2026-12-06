@@ -42,10 +42,10 @@ const contactFormSchema = z.object({
 type ContactFormValues = z.infer<typeof contactFormSchema>;
 
 const inputClassName =
-  "h-auto w-full rounded-lg border-neutral-200 bg-white px-4 py-3 text-sm placeholder:text-neutral-500 focus-visible:border-neutral-900 focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-1 transition-all duration-150 data-[size=default]:h-auto aria-invalid:border-red-500";
+  "h-auto w-full rounded-xl border-white/15 bg-white/5 px-4 py-3.5 text-sm text-white placeholder:text-neutral-500 focus-visible:border-white focus-visible:ring-2 focus-visible:ring-white/25 focus-visible:ring-offset-0 transition-all duration-150 data-[size=default]:h-auto aria-invalid:border-red-400 dark:border-white/15 dark:bg-white/5";
 
 const labelClassName =
-  "text-xs font-medium tracking-wider text-neutral-700 uppercase";
+  "text-xs font-light tracking-wider text-neutral-200 uppercase";
 
 // Defined outside the component so the impure Date.now() call happens in an
 // event-handler-only code path the React Compiler's purity check can verify
@@ -94,16 +94,16 @@ export function ContactForm() {
     return (
       <div role="status" className="py-12 text-center">
         <CheckCircle
-          className="mx-auto size-10 text-neutral-900"
+          className="mx-auto size-10 text-white"
           aria-hidden="true"
         />
-        <p className="mt-4 font-serif text-2xl font-medium text-neutral-900">
+        <p className="mt-4 font-sans text-2xl font-light text-white">
           Got it.
         </p>
-        <p className="mt-2 text-sm text-neutral-600">
+        <p className="mt-2 text-sm text-neutral-300">
           We&apos;ll be in touch within 24-48 hours.
         </p>
-        <p className="mt-4 text-xs text-neutral-600">
+        <p className="mt-4 text-xs text-neutral-300">
           Reference number: {referenceNumber}
         </p>
       </div>
@@ -137,7 +137,7 @@ export function ContactForm() {
             <p
               id="contact-firstName-error"
               role="alert"
-              className="mt-1.5 text-xs text-red-600"
+              className="mt-1.5 text-xs text-red-400"
             >
               {errors.firstName.message}
             </p>
@@ -161,7 +161,7 @@ export function ContactForm() {
             <p
               id="contact-lastName-error"
               role="alert"
-              className="mt-1.5 text-xs text-red-600"
+              className="mt-1.5 text-xs text-red-400"
             >
               {errors.lastName.message}
             </p>
@@ -186,7 +186,7 @@ export function ContactForm() {
           <p
             id="contact-email-error"
             role="alert"
-            className="mt-1.5 text-xs text-red-600"
+            className="mt-1.5 text-xs text-red-400"
           >
             {errors.email.message}
           </p>
@@ -253,7 +253,7 @@ export function ContactForm() {
           <p
             id="contact-service-error"
             role="alert"
-            className="mt-1.5 text-xs text-red-600"
+            className="mt-1.5 text-xs text-red-400"
           >
             {errors.service.message}
           </p>
@@ -313,7 +313,7 @@ export function ContactForm() {
           <p
             id="contact-details-error"
             role="alert"
-            className="mt-1.5 text-xs text-red-600"
+            className="mt-1.5 text-xs text-red-400"
           >
             {errors.details.message}
           </p>
@@ -321,7 +321,7 @@ export function ContactForm() {
       </div>
 
       {submitError && (
-        <p role="alert" className="text-xs text-red-600">
+        <p role="alert" className="text-xs text-red-400">
           Something went wrong sending your message. Please try again,
           or email us at {siteConfig.contact.email}.
         </p>
@@ -331,7 +331,7 @@ export function ContactForm() {
         type="submit"
         disabled={isSubmitting}
         aria-busy={isSubmitting}
-        className="mt-1 h-auto w-full justify-center gap-2 rounded-lg bg-neutral-900 px-6 py-4 text-base font-medium text-white transition-colors hover:bg-black disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-1 h-auto w-full justify-center gap-2 rounded-full bg-white px-6 py-4 text-base font-semibold text-black transition-colors hover:bg-neutral-200 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isSubmitting ? (
           <>
@@ -343,7 +343,7 @@ export function ContactForm() {
         )}
       </Button>
 
-      <p className="mt-2 text-center text-xs text-neutral-500">
+      <p className="mt-2 text-center text-xs text-neutral-400">
         Your information is private. We never share or sell data.{" "}
         <Link href="/privacy" className="underline underline-offset-2 hover:text-neutral-700">
           Privacy Policy

@@ -9,7 +9,7 @@ import { Process } from "@/components/sections/Process";
 import { WhoWeServe } from "@/components/sections/WhoWeServe";
 import { HomepageFAQ } from "@/components/sections/HomepageFAQ";
 import { FinalCTA } from "@/components/sections/FinalCTA";
-import { HomeShell } from "@/components/home/HomeShell";
+import { DarkShell } from "@/components/DarkShell";
 import { generateSeoMetadata } from "@/lib/seo";
 import {
   getBreadcrumbSchema,
@@ -66,7 +66,7 @@ export default function Home() {
   return (
     <>
       <JsonLd data={[getHomeWebPageSchema(), itemListSchema, faqSchema, breadcrumbSchema]} />
-      <HomeShell>
+      <DarkShell>
         <Hero />
         <Introduction />
         <ServicesGrid />
@@ -75,7 +75,7 @@ export default function Home() {
         <WhoWeServe />
         <HomepageFAQ />
         <FinalCTA />
-      </HomeShell>
+      </DarkShell>
     </>
   );
 }

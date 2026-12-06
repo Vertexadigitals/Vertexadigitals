@@ -1,4 +1,4 @@
-import { SectionHeader } from "@/components/sections/SectionHeader";
+import { DarkSection, NumberedPoints } from "@/components/dark/kit";
 
 const supportingPoints = [
   "We've built specific pattern recognition across the eight industries listed here through repeated, focused work — not a single project we're now generalizing into an \"industry expertise\" claim. The challenges a SaaS company brings us are genuinely different from the challenges a law firm or a real estate brokerage brings us.",
@@ -13,30 +13,23 @@ const supportingPoints = [
 
 export function IndustriesWhySpecialization() {
   return (
-    <section
-      aria-labelledby="industries-why-specialization-heading"
-      className="bg-white px-6 py-20 sm:py-24 lg:py-32"
+    <DarkSection
+      id="industries-why-specialization-heading"
+      eyebrow="Why Specialize"
+      heading="Why Industry Specialization Matters"
+      intro={
+        <p>
+          A generalist agency can produce competent work for almost any
+          industry, but competent isn&apos;t the same as informed. Every
+          category we work in has its own vocabulary, its own buyer psychology,
+          and its own version of what actually moves the metrics that matter —
+          and a team that has to learn that context from scratch on your
+          engagement is spending your budget on their education, not your
+          results.
+        </p>
+      }
     >
-      <div className="mx-auto max-w-7xl">
-        <SectionHeader
-          headingId="industries-why-specialization-heading"
-          heading="Why Industry Specialization Matters"
-          subtext="A generalist agency can produce competent work for almost any industry, but competent isn't the same as informed. Every category we work in has its own vocabulary, its own buyer psychology, and its own version of what actually moves the metrics that matter — and a team that has to learn that context from scratch on your engagement is spending your budget on their education, not your results."
-        />
-
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {supportingPoints.map((point, index) => (
-            <div
-              key={index}
-              className="rounded-xl border border-neutral-200/60 bg-neutral-50 p-6"
-            >
-              <p className="text-sm leading-relaxed text-neutral-600">
-                {point}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+      <NumberedPoints points={supportingPoints.map((text) => ({ text }))} />
+    </DarkSection>
   );
 }

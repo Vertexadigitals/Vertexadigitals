@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/lib/site-config";
+import { isDarkPath } from "@/lib/theme";
 import { DesktopNav } from "@/components/navbar/DesktopNav";
 import { MobileMenu } from "@/components/navbar/MobileMenu";
 
@@ -16,14 +17,14 @@ const outlinePill =
 // Full-width bar: round logo with a spaced-caps name, links with a
 // gliding hover highlight and dropdowns, two outlined pill buttons.
 // Transparent at the top of the page, frosted with a hairline once
-// scrolled. On the home page (`isHome`) the `dark` class switches it —
+// scrolled. On dark-design pages (`isDark`, see lib/theme.ts) the `dark` class switches it —
 // and its dropdowns and mobile sheet — to the dark palette.
 export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [prevPathname, setPrevPathname] = useState(pathname);
-  const isHome = pathname === "/";
+  const isDark = isDarkPath(pathname);
 
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
@@ -41,7 +42,7 @@ export function Navbar() {
     <header
       className={cn(
         "sticky top-0 z-50 w-full border-b transition-colors duration-500",
-        isHome && "dark",
+        isDark && "dark",
         scrolled
           ? "border-neutral-200 bg-white/85 backdrop-blur-xl dark:border-white/10 dark:bg-black/70"
           : "border-transparent bg-white dark:bg-transparent"
@@ -78,7 +79,7 @@ export function Navbar() {
           <Link href={siteConfig.cta.href} className={cn(outlinePill, "hidden sm:inline-flex")}>
             {siteConfig.cta.label}
           </Link>
-          <MobileMenu open={mobileOpen} onOpenChange={setMobileOpen} dark={isHome} />
+          <MobileMenu open={mobileOpen} onOpenChange={setMobileOpen} dark={isDark} />
         </div>
       </div>
     </header>

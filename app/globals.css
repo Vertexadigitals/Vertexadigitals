@@ -138,6 +138,13 @@
   --animate-ripple: ripple 3.6s ease-out infinite;
   --animate-marquee-reverse: marquee 45s linear infinite reverse;
   --animate-draw: draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-gauge: gauge 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+
+  @keyframes gauge {
+    from {
+      stroke-dashoffset: var(--gauge-length);
+    }
+  }
 
   @keyframes draw {
     from {
@@ -293,10 +300,12 @@
   color: transparent;
 }
 
-/* Set by HomeShell while the home page is mounted, so overscroll and
-   the area behind the sticky header stay black instead of flashing white. */
-html.home-dark,
-html.home-dark body {
+/* Dark-design pages render a [data-dark-page] wrapper (DarkShell). Keying
+   the page background off it in CSS makes it black from the very first
+   paint (no script needed), so the transparent navbar and overscroll
+   never flash white while the page loads. */
+html:has([data-dark-page]),
+html:has([data-dark-page]) body {
   background-color: #000;
   color-scheme: dark;
 }

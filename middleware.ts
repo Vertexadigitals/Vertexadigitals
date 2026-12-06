@@ -8,7 +8,8 @@ export function middleware(request: NextRequest) {
       "Allow: /",
       "Disallow: /api/",
       "Disallow: /admin/",
-      "Disallow: /_next/",
+      "Allow: /_next/static/",
+      "Allow: /_next/image",
       "",
       `Sitemap: ${siteConfig.url}/sitemap.xml`,
     ].join("\n");

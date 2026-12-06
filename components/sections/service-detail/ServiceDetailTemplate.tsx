@@ -27,6 +27,7 @@ export function ServiceDetailTemplate({
   return (
     <>
       <ServiceDetailHero
+        slug={slug}
         serviceName={serviceName}
         h1={content.h1}
         subheadline={content.heroSubheadline}

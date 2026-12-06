@@ -8,6 +8,7 @@ import { Mail } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 import { siteConfig } from "@/lib/site-config";
+import { isDarkPath } from "@/lib/theme";
 import { industries } from "@/lib/industries-content";
 import { locations } from "@/lib/locations-content";
 
@@ -101,14 +102,14 @@ const socialLinks = [
 ];
 
 export function Footer() {
-  // Dark on the home page (which is fully dark); light everywhere else.
-  const isHome = usePathname() === "/";
+  // Dark on dark-design pages (lib/theme.ts); light everywhere else.
+  const isDark = isDarkPath(usePathname());
 
   return (
     <footer
       className={cn(
         "relative overflow-hidden border-t border-neutral-200 bg-white text-black dark:border-white/10 dark:bg-black dark:text-white",
-        isHome && "dark"
+        isDark && "dark"
       )}
     >
       <div className="mx-auto max-w-7xl px-6 pt-20 pb-12 sm:px-8">
@@ -245,7 +246,7 @@ export function Footer() {
         </div>
       </div>
 
-      {isHome && (
+      {isDark && (
         <div aria-hidden="true" className="pointer-events-none select-none">
           <p className="-mb-[0.18em] text-center font-serif text-[22vw] leading-none font-medium tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.14)]">
             Vertexa

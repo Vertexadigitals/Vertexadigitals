@@ -90,7 +90,10 @@ export function renderEmail({
   footerNote: string;
 }) {
   const site = siteConfig.url;
-  const logo = `${site}${siteConfig.logo.src}`;
+  // Its own file (not /logo.png): Gmail caches images by URL, and had
+  // cached the old logo at /logo.png. Change this filename if the logo
+  // changes again.
+  const logo = `${site}/email/logo.png`;
   const year = new Date().getFullYear();
 
   const socials = [

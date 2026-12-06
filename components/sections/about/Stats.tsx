@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 import { founders } from "@/lib/about-content";
 import { siteConfig } from "@/lib/site-config";
-import { fadeInUp, staggerContainer } from "@/lib/motion";
+import { revealUp, stagger } from "@/components/home/primitives";
 
 export function Stats() {
   const stats = [
@@ -14,38 +14,26 @@ export function Stats() {
   ];
 
   return (
-    <section
-      aria-labelledby="stats-heading"
-      className="bg-neutral-900 px-6 py-16 text-white sm:py-20 lg:py-24"
-    >
-      <div className="mx-auto max-w-7xl">
-        <h2 id="stats-heading" className="sr-only">
-          Vertexa Marketing in numbers
-        </h2>
-
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={staggerContainer}
-          className="grid grid-cols-1 gap-10 sm:grid-cols-3"
-        >
-          {stats.map((stat) => (
-            <motion.div
-              key={stat.label}
-              variants={fadeInUp}
-              className="text-center"
-            >
-              <p className="font-serif text-5xl font-medium tracking-tight text-white sm:text-6xl">
-                {stat.value}
-              </p>
-              <p className="mt-3 text-sm tracking-wide text-neutral-400 uppercase">
-                {stat.label}
-              </p>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
+    <section aria-labelledby="stats-heading" className="relative border-y border-white/10 px-6 py-16 sm:py-20">
+      <h2 id="stats-heading" className="sr-only">
+        Vertexa Marketing in numbers
+      </h2>
+      <motion.ul
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.3 }}
+        variants={stagger}
+        className="mx-auto grid max-w-7xl grid-cols-1 gap-10 sm:grid-cols-3"
+      >
+        {stats.map((stat) => (
+          <motion.li key={stat.label} variants={revealUp} className="text-center">
+            <p className="text-7xl leading-none font-light text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.7)] sm:text-8xl">
+              {stat.value}
+            </p>
+            <p className="mt-4 text-xs tracking-[0.22em] text-neutral-400 uppercase">{stat.label}</p>
+          </motion.li>
+        ))}
+      </motion.ul>
     </section>
   );
 }

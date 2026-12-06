@@ -1,6 +1,8 @@
-import { Calendar, CheckCircle2, Clock, Globe, Mail } from "lucide-react";
+import { ArrowUpRight, Calendar, Check, Clock, Globe } from "lucide-react";
 
 import { siteConfig } from "@/lib/site-config";
+import { founders } from "@/lib/about-content";
+import { Orb, SPHERE_FILL } from "@/components/home/shapes";
 
 const trustSignals = [
   "Senior-led execution — work directly with founders, no account managers",
@@ -10,85 +12,87 @@ const trustSignals = [
   "Measurable outcomes, not vague deliverables",
 ];
 
-const cardClassName =
-  "flex items-center gap-4 rounded-xl border border-neutral-200/60 bg-neutral-50/50 p-5 transition-colors hover:border-neutral-300";
+const details = [
+  { Icon: Clock, label: "Response Time", value: "Within 24-48 hours, every time" },
+  {
+    Icon: Calendar,
+    label: "Working Hours",
+    value: "Monday – Friday · 10:00 AM – 11:00 PM IST",
+    note: "Covers all major business hours across US, UK, EU, AU",
+  },
+  { Icon: Globe, label: "Markets We Serve", value: siteConfig.areaServed.join(" · ") },
+];
 
-const iconWrapperClassName =
-  "shrink-0 rounded-lg border border-neutral-200 bg-white p-2.5";
-
-const labelClassName = "text-xs tracking-wider text-neutral-500 uppercase";
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2);
 
 export function ContactInfo() {
   return (
-    <div>
-      <div className="flex flex-col gap-4">
-        <div className={cardClassName}>
-          <div className={iconWrapperClassName}>
-            <Mail className="size-5 text-neutral-900" aria-hidden="true" />
+    <div className="flex flex-col gap-10">
+      {/* Direct line */}
+      <a
+        href={`mailto:${siteConfig.contact.email}`}
+        className="group relative isolate block overflow-hidden rounded-[2rem] border border-white/15 bg-linear-to-br from-white/8 to-white/2 p-8 transition-colors duration-500 hover:border-white/40"
+      >
+        <Orb className="absolute -top-16 -right-16 -z-10 size-48 opacity-70 transition-transform duration-700 group-hover:scale-110" />
+        <p className="text-[11px] tracking-[0.22em] text-neutral-400 uppercase">Email us directly</p>
+        <p className="mt-4 text-lg font-light whitespace-nowrap text-white sm:text-xl lg:text-[1.35rem] xl:text-2xl">{siteConfig.contact.email}</p>
+        <span className="mt-6 inline-flex items-center gap-2 text-sm text-neutral-300 transition-colors group-hover:text-white">
+          Write to a founder
+          <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" aria-hidden="true" />
+        </span>
+      </a>
+
+      {/* Details */}
+      <dl className="divide-y divide-white/10 border-y border-white/10">
+        {details.map(({ Icon, label, value, note }) => (
+          <div key={label} className="flex gap-5 py-5">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-white/20 text-white">
+              <Icon className="size-4.5" aria-hidden="true" />
+            </span>
+            <div>
+              <dt className="text-[11px] tracking-[0.2em] text-neutral-500 uppercase">{label}</dt>
+              <dd className="mt-1 text-base font-light text-white">{value}</dd>
+              {note && <dd className="mt-1 text-xs text-neutral-500">{note}</dd>}
+            </div>
           </div>
-          <div>
-            <p className={labelClassName}>Email Us</p>
-            <a
-              href={`mailto:${siteConfig.contact.email}`}
-              className="text-sm font-medium text-neutral-900 transition-colors hover:text-black"
+        ))}
+      </dl>
+
+      {/* Who you'll talk to */}
+      <div className="flex items-center gap-5">
+        <div className="flex -space-x-3">
+          {founders.map((founder) => (
+            <span
+              key={founder.name}
+              title={founder.name}
+              className="flex size-12 items-center justify-center rounded-full border-2 border-black text-xs tracking-wider text-white"
+              style={{ background: SPHERE_FILL }}
             >
-              {siteConfig.contact.email}
-            </a>
-          </div>
+              {initials(founder.name)}
+            </span>
+          ))}
         </div>
-
-        <div className={cardClassName}>
-          <div className={iconWrapperClassName}>
-            <Clock className="size-5 text-neutral-900" aria-hidden="true" />
-          </div>
-          <div>
-            <p className={labelClassName}>Response Time</p>
-            <p className="text-sm font-medium text-neutral-900">
-              Within 24-48 hours, every time
-            </p>
-          </div>
-        </div>
-
-        <div className={cardClassName}>
-          <div className={iconWrapperClassName}>
-            <Globe className="size-5 text-neutral-900" aria-hidden="true" />
-          </div>
-          <div>
-            <p className={labelClassName}>Markets We Serve</p>
-            <p className="text-sm font-medium text-neutral-900">
-              {siteConfig.areaServed.join(" · ")}
-            </p>
-          </div>
-        </div>
-
-        <div className={cardClassName}>
-          <div className={iconWrapperClassName}>
-            <Calendar className="size-5 text-neutral-900" aria-hidden="true" />
-          </div>
-          <div>
-            <p className={labelClassName}>Working Hours</p>
-            <p className="text-sm font-medium text-neutral-900">
-              Monday – Friday · 10:00 AM – 11:00 PM IST
-            </p>
-            <p className="mt-1 text-xs text-neutral-500 italic">
-              Covers all major business hours across US, UK, EU, AU
-            </p>
-          </div>
-        </div>
+        <p className="text-sm leading-relaxed text-neutral-400">
+          You&apos;ll talk to one of our <span className="text-white">{founders.length} founders</span> — never an
+          account manager.
+        </p>
       </div>
 
-      <div className="mt-10">
-        <h2 className="text-sm font-semibold text-neutral-900">
-          Why founders choose Vertexa
-        </h2>
-        <ul className="mt-5 flex flex-col gap-3">
+      {/* Why founders choose Vertexa */}
+      <div>
+        <h2 className="text-[11px] tracking-[0.22em] text-neutral-500 uppercase">Why founders choose Vertexa</h2>
+        <ul className="mt-5 flex flex-col gap-3.5">
           {trustSignals.map((signal) => (
             <li key={signal} className="flex items-start gap-3">
-              <CheckCircle2
-                className="mt-0.5 size-[18px] shrink-0 text-neutral-900"
-                aria-hidden="true"
-              />
-              <span className="text-sm text-neutral-700">{signal}</span>
+              <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-(--fig-mid) text-black">
+                <Check className="size-3" strokeWidth={3} aria-hidden="true" />
+              </span>
+              <span className="text-sm leading-relaxed text-neutral-300">{signal}</span>
             </li>
           ))}
         </ul>

@@ -96,25 +96,25 @@ const STEPS: { n: Step; label: string }[] = [
 ];
 
 const INPUT_CLS =
-  "h-auto w-full rounded-lg border-neutral-200 bg-white px-4 py-3 text-sm placeholder:text-neutral-400 focus-visible:border-neutral-900 focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-1 transition-all duration-150 data-[size=default]:h-auto aria-invalid:border-red-500";
+  "h-auto w-full rounded-xl border-white/15 bg-white/5 px-4 py-3.5 text-sm text-white placeholder:text-neutral-500 focus-visible:border-white focus-visible:ring-2 focus-visible:ring-white/25 focus-visible:ring-offset-0 transition-all duration-150 data-[size=default]:h-auto aria-invalid:border-red-400 dark:border-white/15 dark:bg-white/5";
 
 const LABEL_CLS =
-  "text-xs font-medium tracking-wider text-neutral-600 uppercase";
+  "text-xs font-light tracking-wider text-neutral-300 uppercase";
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 function scoreColor(score: number) {
-  if (score >= 90) return "text-green-600";
-  if (score >= 70) return "text-yellow-600";
+  if (score >= 90) return "text-green-400";
+  if (score >= 70) return "text-yellow-400";
   if (score >= 50) return "text-orange-500";
-  return "text-red-600";
+  return "text-red-400";
 }
 
 function scoreBorderBg(score: number) {
-  if (score >= 90) return "bg-green-50 border-green-200";
-  if (score >= 70) return "bg-yellow-50 border-yellow-200";
-  if (score >= 50) return "bg-orange-50 border-orange-200";
-  return "bg-red-50 border-red-200";
+  if (score >= 90) return "bg-green-500/10 border-green-500/30";
+  if (score >= 70) return "bg-yellow-500/10 border-yellow-500/30";
+  if (score >= 50) return "bg-orange-500/10 border-orange-500/30";
+  return "bg-red-500/10 border-red-500/30";
 }
 
 function gradeRingColor(grade: string) {
@@ -142,17 +142,17 @@ function StepProgress({ current }: { current: Step }) {
               <div
                 className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold transition-all duration-300 ${
                   done
-                    ? "bg-neutral-900 text-white"
+                    ? "bg-white text-black"
                     : active
-                      ? "bg-neutral-900 text-white ring-4 ring-neutral-900/10"
-                      : "border-2 border-neutral-200 bg-white text-neutral-400"
+                      ? "bg-white text-black ring-4 ring-white/15"
+                      : "border-2 border-white/15 bg-transparent text-neutral-500"
                 }`}
               >
                 {done ? "✓" : s.n}
               </div>
               <span
                 className={`hidden text-[10px] font-medium tracking-wide uppercase sm:block ${
-                  active || done ? "text-neutral-700" : "text-neutral-400"
+                  active || done ? "text-neutral-200" : "text-neutral-600"
                 }`}
               >
                 {s.label}
@@ -161,7 +161,7 @@ function StepProgress({ current }: { current: Step }) {
             {i < STEPS.length - 1 && (
               <div
                 className={`mx-2 mb-5 h-px w-10 transition-all duration-300 sm:w-14 ${
-                  done ? "bg-neutral-900" : "bg-neutral-200"
+                  done ? "bg-white" : "bg-white/15"
                 }`}
               />
             )}
@@ -177,7 +177,7 @@ function StepProgress({ current }: { current: Step }) {
 function ScoreCard({ label, score }: { label: string; score: number }) {
   return (
     <div className={`rounded-xl border p-4 text-center ${scoreBorderBg(score)}`}>
-      <p className="text-[11px] font-medium tracking-wide text-neutral-500 uppercase">
+      <p className="text-[11px] font-light tracking-wide text-neutral-400 uppercase">
         {label}
       </p>
       <p className={`mt-1.5 text-2xl font-bold tabular-nums ${scoreColor(score)}`}>
@@ -312,11 +312,11 @@ export function AuditTool() {
 
   const step1 = (
     <div className="mx-auto max-w-xl px-6">
-      <div className="rounded-2xl border border-neutral-200/60 bg-neutral-50 p-6 shadow-xl shadow-black/5 sm:p-8">
-        <h2 className="font-serif text-2xl font-medium tracking-tight text-neutral-900">
+      <div className="rounded-[2rem] border border-white/12 bg-white/3 p-6 shadow-[0_0_90px_-35px_rgba(16,185,129,0.45)] sm:p-8">
+        <h2 className="font-sans text-2xl font-light tracking-tight text-white">
           Tell us about yourself
         </h2>
-        <p className="mt-1.5 text-sm text-neutral-500">
+        <p className="mt-1.5 text-sm text-neutral-400">
           We&apos;ll send your full report to your email.
         </p>
 
@@ -342,7 +342,7 @@ export function AuditTool() {
               aria-describedby={errors.name ? "audit-name-err" : undefined}
             />
             {errors.name && (
-              <p id="audit-name-err" role="alert" className="mt-1 text-xs text-red-600">
+              <p id="audit-name-err" role="alert" className="mt-1 text-xs text-red-400">
                 {errors.name}
               </p>
             )}
@@ -365,7 +365,7 @@ export function AuditTool() {
               aria-describedby={errors.email ? "audit-email-err" : undefined}
             />
             {errors.email && (
-              <p id="audit-email-err" role="alert" className="mt-1 text-xs text-red-600">
+              <p id="audit-email-err" role="alert" className="mt-1 text-xs text-red-400">
                 {errors.email}
               </p>
             )}
@@ -388,7 +388,7 @@ export function AuditTool() {
               aria-describedby={errors.phone ? "audit-phone-err" : undefined}
             />
             {errors.phone && (
-              <p id="audit-phone-err" role="alert" className="mt-1 text-xs text-red-600">
+              <p id="audit-phone-err" role="alert" className="mt-1 text-xs text-red-400">
                 {errors.phone}
               </p>
             )}
@@ -397,7 +397,7 @@ export function AuditTool() {
           <div>
             <Label htmlFor="audit-company" className={LABEL_CLS}>
               Company{" "}
-              <span className="normal-case tracking-normal text-neutral-400">
+              <span className="normal-case tracking-normal text-neutral-500">
                 (optional)
               </span>
             </Label>
@@ -413,14 +413,14 @@ export function AuditTool() {
 
           <Button
             type="submit"
-            className="mt-2 h-auto w-full justify-center gap-2 rounded-lg bg-neutral-900 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-black"
+            className="rounded-full bg-white text-black hover:bg-neutral-200 mt-2 h-auto w-full justify-center gap-2 px-6 py-4 text-sm font-semibold transition-colors"
           >
             Continue
             <ArrowRight className="size-4" aria-hidden="true" />
           </Button>
         </form>
 
-        <p className="mt-5 text-center text-xs text-neutral-400">
+        <p className="mt-5 text-center text-xs text-neutral-500">
           Your information is private and never shared or sold.
         </p>
       </div>
@@ -431,12 +431,12 @@ export function AuditTool() {
 
   const step2 = (
     <div className="mx-auto max-w-xl px-6">
-      <div className="rounded-2xl border border-neutral-200/60 bg-neutral-50 p-6 shadow-xl shadow-black/5 sm:p-8">
-        <h2 className="font-serif text-2xl font-medium tracking-tight text-neutral-900">
+      <div className="rounded-[2rem] border border-white/12 bg-white/3 p-6 shadow-[0_0_90px_-35px_rgba(16,185,129,0.45)] sm:p-8">
+        <h2 className="font-sans text-2xl font-light tracking-tight text-white">
           Which website should we audit?
         </h2>
-        <p className="mt-1.5 text-sm text-neutral-500">
-          Enter the full URL including <code className="rounded bg-neutral-200 px-1 py-0.5 text-xs">https://</code>.
+        <p className="mt-1.5 text-sm text-neutral-400">
+          Enter the full URL including <code className="rounded bg-white/10 px-1 py-0.5 text-xs">https://</code>.
         </p>
 
         <form
@@ -462,18 +462,18 @@ export function AuditTool() {
               aria-describedby={errors.url ? "audit-url-err" : undefined}
             />
             {errors.url && (
-              <p id="audit-url-err" role="alert" className="mt-1 text-xs text-red-600">
+              <p id="audit-url-err" role="alert" className="mt-1 text-xs text-red-400">
                 {errors.url}
               </p>
             )}
-            <p className="mt-2 text-xs text-neutral-400">
+            <p className="mt-2 text-xs text-neutral-500">
               We run a mobile audit via Google PageSpeed Insights — the URL must be publicly accessible.
             </p>
           </div>
 
           <Button
             type="submit"
-            className="mt-2 h-auto w-full justify-center gap-2 rounded-lg bg-neutral-900 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-black"
+            className="rounded-full bg-white text-black hover:bg-neutral-200 mt-2 h-auto w-full justify-center gap-2 px-6 py-4 text-sm font-semibold transition-colors"
           >
             Analyze My Website
             <Zap className="size-4" aria-hidden="true" />
@@ -482,7 +482,7 @@ export function AuditTool() {
           <button
             type="button"
             onClick={() => setStep(1)}
-            className="flex items-center justify-center gap-1.5 text-xs text-neutral-500 transition-colors hover:text-neutral-800"
+            className="flex items-center justify-center gap-1.5 text-xs text-neutral-400 transition-colors hover:text-white"
           >
             <ArrowLeft className="size-3" aria-hidden="true" />
             Back
@@ -496,32 +496,32 @@ export function AuditTool() {
 
   const step3 = (
     <div className="mx-auto max-w-xl px-6">
-      <div className="rounded-2xl border border-neutral-200/60 bg-neutral-50 p-6 shadow-xl shadow-black/5 sm:p-10">
+      <div className="rounded-[2rem] border border-white/12 bg-white/3 p-6 shadow-[0_0_90px_-35px_rgba(16,185,129,0.45)] sm:p-10">
         <div className="flex flex-col items-center py-6 text-center">
           {/* Spinner with icon */}
           <div className="relative mb-8">
-            <div className="h-16 w-16 rounded-full border-2 border-neutral-200" />
+            <div className="h-16 w-16 rounded-full border-2 border-white/15" />
             <div
-              className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-neutral-900"
+              className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-white"
               aria-hidden="true"
             />
             <Zap
-              className="absolute inset-0 m-auto size-6 text-neutral-700"
+              className="absolute inset-0 m-auto size-6 text-neutral-200"
               aria-hidden="true"
             />
           </div>
 
-          <h2 className="font-serif text-2xl font-medium text-neutral-900">
+          <h2 className="font-sans text-2xl font-light text-white">
             Auditing your website
           </h2>
-          <p className="mt-2 text-sm text-neutral-500">
+          <p className="mt-2 text-sm text-neutral-400">
             This usually takes 15–25 seconds.
           </p>
 
           <p
             aria-live="polite"
             key={msgIndex}
-            className="mt-6 text-sm font-medium text-neutral-700"
+            className="mt-6 text-sm font-light text-neutral-200"
           >
             {LOADING_MESSAGES[msgIndex]}
           </p>
@@ -530,15 +530,15 @@ export function AuditTool() {
             {[0, 1, 2].map((i) => (
               <span
                 key={i}
-                className="size-1.5 animate-bounce rounded-full bg-neutral-400"
+                className="size-1.5 animate-bounce rounded-full bg-white/50"
                 style={{ animationDelay: `${i * 150}ms` }}
               />
             ))}
           </div>
 
-          <p className="mt-8 rounded-lg bg-white px-4 py-2.5 text-xs text-neutral-500 border border-neutral-100">
+          <p className="mt-8 rounded-lg bg-white/3 px-4 py-2.5 text-xs text-neutral-400 border border-white/10">
             Analyzing:{" "}
-            <span className="font-medium text-neutral-800 break-all">
+            <span className="font-light text-white break-all">
               {fields.url}
             </span>
           </p>
@@ -552,16 +552,16 @@ export function AuditTool() {
   const step4 = (
     <div className="mx-auto max-w-3xl px-6">
       {apiError ? (
-        <div className="rounded-2xl border border-red-100 bg-red-50 p-8 text-center shadow-xl shadow-black/5">
+        <div className="rounded-[2rem] border border-red-500/30 bg-red-500/10 p-8 text-center shadow-[0_0_90px_-35px_rgba(16,185,129,0.45)] ">
           <AlertCircle className="mx-auto size-10 text-red-400" aria-hidden="true" />
-          <h2 className="mt-4 font-serif text-2xl font-medium text-neutral-900">
+          <h2 className="mt-4 font-sans text-2xl font-light text-white">
             Audit could not complete
           </h2>
-          <p className="mt-2 text-sm text-neutral-600">{apiError}</p>
+          <p className="mt-2 text-sm text-neutral-300">{apiError}</p>
           <button
             type="button"
             onClick={handleRetry}
-            className="mt-6 inline-flex items-center gap-1.5 rounded-full border border-neutral-300 px-5 py-2.5 text-sm font-medium text-neutral-700 transition-colors hover:border-neutral-900 hover:text-neutral-900"
+            className="mt-6 inline-flex items-center gap-1.5 rounded-full border border-white/25 px-5 py-2.5 text-sm font-light text-neutral-200 transition-colors hover:border-white hover:text-white"
           >
             Try a Different URL
           </button>
@@ -569,29 +569,29 @@ export function AuditTool() {
       ) : result ? (
         <div className="space-y-5">
           {/* Grade + overview card */}
-          <div className="rounded-2xl border border-neutral-200/60 bg-neutral-50 p-6 shadow-xl shadow-black/5 sm:p-8">
+          <div className="rounded-[2rem] border border-white/12 bg-white/3 p-6 shadow-[0_0_90px_-35px_rgba(16,185,129,0.45)] sm:p-8">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
               {/* Grade */}
               <div>
-                <p className="text-xs font-semibold tracking-widest text-neutral-500 uppercase">
+                <p className="text-xs font-semibold tracking-widest text-neutral-400 uppercase">
                   Overall Grade
                 </p>
                 <div className="mt-3 flex items-center gap-4">
                   <span
-                    className={`flex h-14 w-14 items-center justify-center rounded-xl font-serif text-3xl font-bold text-white ${gradeRingColor(result.overallGrade)}`}
+                    className={`flex h-14 w-14 items-center justify-center rounded-xl font-sans text-3xl font-bold text-white ${gradeRingColor(result.overallGrade)}`}
                     aria-label={`Grade ${result.overallGrade}`}
                   >
                     {result.overallGrade}
                   </span>
                   <div>
-                    <p className="text-xs text-neutral-500">Overall Score</p>
+                    <p className="text-xs text-neutral-400">Overall Score</p>
                     <p className={`text-3xl font-bold tabular-nums leading-none ${scoreColor(result.overallScore)}`}>
                       {result.overallScore}
-                      <span className="text-base font-normal text-neutral-400">/100</span>
+                      <span className="text-base font-normal text-neutral-500">/100</span>
                     </p>
                   </div>
                 </div>
-                <p className="mt-3 text-xs text-neutral-400 break-all">
+                <p className="mt-3 text-xs text-neutral-500 break-all">
                   {result.url}
                 </p>
               </div>
@@ -599,7 +599,7 @@ export function AuditTool() {
               {/* CTA */}
               <Link
                 href="/contact"
-                className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-black"
+                className="rounded-full bg-white text-black hover:bg-neutral-200 inline-flex shrink-0 items-center gap-2 self-start px-5 py-2.5 text-sm font-semibold transition-colors"
               >
                 Get a Free Improvement Plan
                 <ArrowRight className="size-4" aria-hidden="true" />

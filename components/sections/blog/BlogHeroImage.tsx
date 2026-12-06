@@ -13,9 +13,9 @@ export function BlogHeroImage({
   className = "",
 }: BlogHeroImageProps) {
   const isDark = variant === "dark";
-  const bg = isDark ? "#171717" : "#fafafa";
+  const bg = isDark ? "#0b0b0b" : "#fafafa";
   const fg = isDark ? "#fafafa" : "#171717";
-  const accent = isDark ? "#525252" : "#a3a3a3";
+  const accent = isDark ? "#10b981" : "#a3a3a3";
 
   // Unique pattern ID avoids conflicts when multiple instances are on the same page
   const patternId = `grid-${variant}-${category.replace(/[\s&\/]/g, "-").toLowerCase()}`;

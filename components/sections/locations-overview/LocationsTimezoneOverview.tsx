@@ -1,4 +1,4 @@
-import { SectionHeader } from "@/components/sections/SectionHeader";
+import { DarkSection, NumberedPoints } from "@/components/dark/kit";
 
 const supportingPoints = [
   "We structure our own schedule around each region's business hours rather than asking every client to adapt to ours, and we supplement live overlap with disciplined async habits — detailed written updates, recorded video walkthroughs, and clear documentation.",
@@ -9,32 +9,18 @@ const supportingPoints = [
   "None of this is a special process reserved for international clients. Clear async communication and proactive status updates are simply how we work day to day, which is why the model holds up consistently across every region we serve.",
 ];
 
+const intro =
+  "Working with a remote agency across a real time difference is a legitimate question, not something we gloss over. The honest answer is that overlap varies meaningfully by region — UK and EU clients get 5-6 hours of daily real-time overlap, Australian clients get a genuinely favorable 4-5 hours, and US clients get 2-4 hours depending on the specific city and coast.";
+
 export function LocationsTimezoneOverview() {
   return (
-    <section
-      aria-labelledby="locations-timezone-heading"
-      className="bg-white px-6 py-20 sm:py-24 lg:py-32"
+    <DarkSection
+      id="locations-timezone-heading"
+      eyebrow="Time Zones"
+      heading="How We Work Across Time Zones"
+      intro={<p>{intro}</p>}
     >
-      <div className="mx-auto max-w-7xl">
-        <SectionHeader
-          headingId="locations-timezone-heading"
-          heading="How We Work Across Time Zones"
-          subtext="Working with a remote agency across a real time difference is a legitimate question, not something we gloss over. The honest answer is that overlap varies meaningfully by region — UK and EU clients get 5-6 hours of daily real-time overlap, Australian clients get a genuinely favorable 4-5 hours, and US clients get 2-4 hours depending on the specific city and coast."
-        />
-
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {supportingPoints.map((point, index) => (
-            <div
-              key={index}
-              className="rounded-xl border border-neutral-200/60 bg-neutral-50 p-6"
-            >
-              <p className="text-sm leading-relaxed text-neutral-600">
-                {point}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+      <NumberedPoints points={supportingPoints.map((text) => ({ text }))} />
+    </DarkSection>
   );
 }

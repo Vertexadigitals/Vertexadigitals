@@ -6,6 +6,7 @@ import { CheckCircle2, Globe, Mail } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/lib/site-config";
+import { isDarkPath } from "@/lib/theme";
 
 // react-hook-form, zod, and the Select primitive are only needed once this
 // form actually renders. QuoteCTA sits in the root layout, so without
@@ -47,18 +48,18 @@ export function QuoteCTA() {
   // On the dark home page only the copy column takes the `dark` class —
   // the form card stays light, because its inputs read theme tokens that
   // `.dark` would flip.
-  const isHome = pathname === "/";
+  const isDark = isDarkPath(pathname);
 
   return (
     <section
       aria-labelledby="quote-cta-heading"
       className={cn(
         "px-6 py-20 sm:px-8 sm:py-28",
-        isHome ? "bg-black" : "bg-neutral-50/30"
+        isDark ? "bg-black" : "bg-neutral-50/30"
       )}
     >
       <div className="mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-2 lg:gap-16">
-        <div className={cn(isHome && "dark")}>
+        <div className={cn(isDark && "dark")}>
           <p className="text-xs font-medium tracking-widest text-neutral-500 uppercase dark:text-neutral-400">
             Get a Quote
           </p>
@@ -126,7 +127,7 @@ export function QuoteCTA() {
         <div
           className={cn(
             "rounded-2xl border p-6 sm:p-10",
-            isHome
+            isDark
               ? "dark rounded-[2rem] border-white/15 bg-white/3 shadow-[0_0_90px_-30px_rgba(16,185,129,0.45)] backdrop-blur-sm"
               : "border-neutral-200/60 bg-neutral-50 shadow-xl shadow-black/5"
           )}

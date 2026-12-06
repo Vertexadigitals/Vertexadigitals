@@ -41,6 +41,7 @@ export function IndustryTemplate({ data }: IndustryTemplateProps) {
         eyebrow={data.hero.eyebrow}
         h1={data.hero.h1}
         subheadline={data.hero.subheadline}
+        icon={data.icon}
       />
       <IndustryWhyThis
         h2={data.whyThisIndustry.h2}

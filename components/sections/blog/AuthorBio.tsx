@@ -1,32 +1,32 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+
+import { siteConfig } from "@/lib/site-config";
 
 export function AuthorBio() {
   return (
-    <div className="mx-auto my-12 max-w-3xl rounded-2xl border border-neutral-200/60 bg-neutral-50 p-8">
-      <p className="text-xs font-semibold tracking-widest text-neutral-500 uppercase">
-        Written by{" "}
-        <Link href="/" className="underline underline-offset-2 hover:text-neutral-700">
-          Vertexa Marketing
+    <div className="my-12 flex flex-col gap-6 rounded-[2rem] border border-white/12 bg-white/3 p-8 sm:flex-row">
+      <Image src={siteConfig.logo.src} alt="" width={56} height={56} className="size-14 shrink-0 rounded-full" />
+      <div>
+        <p className="text-xs tracking-[0.22em] text-neutral-500 uppercase">
+          Written by{" "}
+          <Link href="/" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+            Vertexa Marketing
+          </Link>
+        </p>
+        <p className="mt-3 text-sm leading-relaxed text-neutral-400">
+          Vertexa Marketing is a senior-led digital agency serving ambitious
+          brands across the US, UK, EU, and Australia — web development, SEO,
+          performance marketing, branding, and content, handled by founders,
+          not account managers. This article reflects the same thinking we
+          bring to client work.
+        </p>
+        <Link href="/contact" className="group mt-5 inline-flex items-center gap-2 text-sm font-medium text-white">
+          <span className="border-b border-white/30 pb-0.5 transition-colors group-hover:border-white">Work with us</span>
+          <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" aria-hidden="true" />
         </Link>
-      </p>
-      <p className="mt-3 text-sm leading-relaxed text-neutral-600">
-        Vertexa Marketing is a senior-led digital agency serving ambitious
-        brands across the US, UK, EU, and Australia — web development, SEO,
-        performance marketing, branding, and content, handled by founders,
-        not account managers. This article reflects the same thinking we
-        bring to client work.
-      </p>
-      <Link
-        href="/contact"
-        className="group mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-black transition-colors hover:text-neutral-700"
-      >
-        Work with us
-        <ArrowRight
-          className="size-3.5 transition-transform group-hover:translate-x-0.5"
-          aria-hidden="true"
-        />
-      </Link>
+      </div>
     </div>
   );
 }

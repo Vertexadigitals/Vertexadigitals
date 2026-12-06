@@ -9,24 +9,24 @@ import type { BlogSection } from "@/lib/blogs-content";
 
 const calloutStyles = {
   info: {
-    wrapper: "border border-neutral-200 bg-neutral-50",
+    wrapper: "border border-white/12 bg-white/3 text-white",
     icon: Info,
-    iconWrapper: "bg-neutral-100 text-neutral-700",
+    iconWrapper: "bg-white/10 text-white",
   },
   success: {
-    wrapper: "border-l-4 border-neutral-900 bg-neutral-50",
+    wrapper: "border border-white/12 border-l-4 border-l-(--fig-mid) bg-white/3 text-white",
     icon: CheckCircle2,
-    iconWrapper: "bg-neutral-100 text-neutral-900",
+    iconWrapper: "bg-white/10 text-white",
   },
   warning: {
-    wrapper: "border-2 border-dashed border-neutral-900 bg-white",
+    wrapper: "border-2 border-dashed border-white/30 bg-transparent text-white",
     icon: AlertTriangle,
-    iconWrapper: "bg-neutral-100 text-neutral-900",
+    iconWrapper: "bg-white/10 text-white",
   },
   premium: {
-    wrapper: "bg-neutral-900 text-white",
+    wrapper: "border border-white/20 bg-linear-to-br from-white/10 to-white/2 text-white",
     icon: Sparkles,
-    iconWrapper: "bg-white/10 text-white",
+    iconWrapper: "bg-white text-black",
   },
 } as const;
 
@@ -34,7 +34,7 @@ function renderSection(section: BlogSection, index: number) {
   switch (section.type) {
     case "paragraph":
       return (
-        <p key={index} className="mb-6 text-lg leading-relaxed text-neutral-700">
+        <p key={index} className="mb-6 text-lg leading-relaxed text-neutral-300">
           {section.content}
         </p>
       );
@@ -46,7 +46,7 @@ function renderSection(section: BlogSection, index: number) {
           <h2
             key={index}
             id={id}
-            className="mt-12 mb-6 font-serif text-3xl font-medium tracking-tight text-black"
+            className="mt-12 mb-6 font-sans text-3xl font-light tracking-tight text-white"
           >
             {section.text}
           </h2>
@@ -56,7 +56,7 @@ function renderSection(section: BlogSection, index: number) {
         <h3
           key={index}
           id={id}
-          className="mt-10 mb-4 font-serif text-2xl font-medium tracking-tight text-black"
+          className="mt-10 mb-4 font-sans text-2xl font-light tracking-tight text-white"
         >
           {section.text}
         </h3>
@@ -65,13 +65,13 @@ function renderSection(section: BlogSection, index: number) {
 
     case "list":
       return section.style === "numbered" ? (
-        <ol key={index} className="my-6 list-decimal space-y-2 pl-6 text-lg leading-relaxed text-neutral-700">
+        <ol key={index} className="my-6 list-decimal space-y-2 pl-6 text-lg leading-relaxed text-neutral-300">
           {section.items.map((item, i) => (
             <li key={i}>{item}</li>
           ))}
         </ol>
       ) : (
-        <ul key={index} className="my-6 list-disc space-y-2 pl-6 text-lg leading-relaxed text-neutral-700">
+        <ul key={index} className="my-6 list-disc space-y-2 pl-6 text-lg leading-relaxed text-neutral-300">
           {section.items.map((item, i) => (
             <li key={i}>{item}</li>
           ))}
@@ -82,11 +82,11 @@ function renderSection(section: BlogSection, index: number) {
       return (
         <blockquote
           key={index}
-          className="my-8 border-l-4 border-neutral-900 py-4 pl-6 text-xl leading-relaxed text-neutral-800 italic"
+          className="my-8 border-l-4 border-(--fig-mid) py-4 pl-6 text-xl leading-relaxed text-neutral-100 italic"
         >
           <p>&ldquo;{section.text}&rdquo;</p>
           {section.attribution && (
-            <footer className="mt-3 text-sm font-medium text-neutral-500 not-italic">
+            <footer className="mt-3 text-sm font-light text-neutral-500 not-italic">
               — {section.attribution}
             </footer>
           )}
@@ -103,7 +103,7 @@ function renderSection(section: BlogSection, index: number) {
               <Icon className="size-5" aria-hidden="true" />
             </div>
             <div>
-              <p className="font-serif text-lg font-medium">
+              <p className="font-sans text-lg font-light">
                 {section.heading}
               </p>
               <p
@@ -123,7 +123,7 @@ function renderSection(section: BlogSection, index: number) {
       return (
         <div key={index} className="my-8">
           {section.heading && (
-            <p className="mb-4 font-serif text-xl font-medium text-black">
+            <p className="mb-4 font-sans text-xl font-light text-white">
               {section.heading}
             </p>
           )}
@@ -131,13 +131,13 @@ function renderSection(section: BlogSection, index: number) {
             {section.items.map((item, i) => (
               <li key={i} className="flex items-start gap-3">
                 <CheckCircle2
-                  className="mt-0.5 size-5 shrink-0 text-neutral-900"
+                  className="mt-0.5 size-5 shrink-0 text-(--fig-mid)"
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="text-base font-medium text-neutral-900">{item.text}</p>
+                  <p className="text-base text-white">{item.text}</p>
                   {item.description && (
-                    <p className="mt-1 text-sm leading-relaxed text-neutral-600">
+                    <p className="mt-1 text-sm leading-relaxed text-neutral-400">
                       {item.description}
                     </p>
                   )}
@@ -152,7 +152,7 @@ function renderSection(section: BlogSection, index: number) {
       return (
         <div key={index} className="my-8">
           {section.heading && (
-            <p className="mb-4 font-serif text-xl font-medium text-black">
+            <p className="mb-4 font-sans text-xl font-light text-white">
               {section.heading}
             </p>
           )}
@@ -160,16 +160,16 @@ function renderSection(section: BlogSection, index: number) {
             {section.columns.map((column, i) => (
               <div
                 key={i}
-                className="rounded-xl border border-neutral-200/60 bg-neutral-50 p-6"
+                className="rounded-[1.5rem] border border-white/12 bg-white/3 p-6"
               >
-                <p className="font-serif text-lg font-medium text-black">
+                <p className="font-sans text-lg font-light text-white">
                   {column.title}
                 </p>
                 <ul className="mt-4 space-y-2">
                   {column.points.map((point, j) => (
                     <li
                       key={j}
-                      className="text-sm leading-relaxed text-neutral-600"
+                      className="text-sm leading-relaxed text-neutral-400"
                     >
                       {point}
                     </li>
@@ -185,17 +185,17 @@ function renderSection(section: BlogSection, index: number) {
       return (
         <div key={index} className="my-12">
           {section.heading && (
-            <p className="mb-6 font-serif text-xl font-medium text-black">
+            <p className="mb-6 font-sans text-xl font-light text-white">
               {section.heading}
             </p>
           )}
           <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
             {section.stats.map((stat, i) => (
               <div key={i} className="text-center">
-                <p className="font-serif text-4xl font-medium tracking-tight text-black">
+                <p className="font-sans text-4xl font-light tracking-tight text-white">
                   {stat.number}
                 </p>
-                <p className="mt-1 text-xs font-medium tracking-wide text-neutral-500 uppercase">
+                <p className="mt-1 text-xs font-light tracking-wide text-neutral-500 uppercase">
                   {stat.label}
                 </p>
                 {stat.description && (
@@ -211,7 +211,7 @@ function renderSection(section: BlogSection, index: number) {
 
     case "divider":
       return (
-        <hr key={index} className="my-12 border-t border-neutral-200" />
+        <hr key={index} className="my-12 border-t border-white/10" />
       );
 
     case "tableOfContents":

@@ -56,7 +56,7 @@ export const servicesContent: Record<string, ServiceContent> = {
     h1: "Web Development for Brands That Demand More",
     metaTitle: "Web Development Agency",
     metaDescription:
-      "Web development agency for ambitious global brands. Custom development with Next.js, React, Shopify, WordPress, and MERN stack. Built for US, UK, EU, and Australia markets.",
+      "Web development agency for ambitious brands. Custom Next.js, React, Shopify, WordPress, and MERN builds for clients in the US, UK, EU, and Australia.",
     keywords: [
       "web development services",
       "custom web development",
@@ -254,7 +254,7 @@ export const servicesContent: Record<string, ServiceContent> = {
     h1: "Mobile App Development for Global Brands",
     metaTitle: "Mobile App Development Services",
     metaDescription:
-      "Mobile app development agency for global brands. Native iOS, Android, React Native, and Flutter apps. From MVP to enterprise scale for ambitious international brands.",
+      "Mobile app development agency for global brands. Native iOS, Android, React Native, and Flutter apps, from first MVP to enterprise scale.",
     keywords: [
       "mobile app development services",
       "iOS app development",
@@ -451,7 +451,7 @@ export const servicesContent: Record<string, ServiceContent> = {
     h1: "SEO Services That Drive Sustainable Rankings",
     metaTitle: "SEO Services for Global Brands",
     metaDescription:
-      "SEO agency for ambitious global brands. Technical SEO, content strategy, international SEO, and link building. Built for sustainable rankings in competitive markets.",
+      "SEO agency for ambitious global brands. Technical SEO, content strategy, international SEO, and link building for rankings that last.",
     keywords: [
       "SEO services",
       "technical SEO",
@@ -1034,7 +1034,7 @@ export const servicesContent: Record<string, ServiceContent> = {
     h1: "Content & Social Media for Brand Growth",
     metaTitle: "Content Marketing & Social Media",
     metaDescription:
-      "Content marketing agency for global brands. Strategy, blog writing, social media management, copywriting, and email marketing for ambitious international brands.",
+      "Content marketing agency for global brands. Content strategy, blog writing, social media management, copywriting, and email marketing.",
     keywords: [
       "content marketing services",
       "social media agency",

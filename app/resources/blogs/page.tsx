@@ -10,7 +10,7 @@ import { blogPosts } from "@/lib/blogs-content";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = generateSeoMetadata({
-  title: "Blog",
+  title: "Marketing, SEO & Web Development Blog",
   description:
     "Premium insights for ambitious brands — deep dives into digital strategy, web development, SEO, mobile apps, branding, and content marketing.",
   canonical: "/resources/blogs",

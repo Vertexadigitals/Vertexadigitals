@@ -1,6 +1,9 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
+import { DarkSection } from "@/components/dark/kit";
 import { getIndustryBySlug } from "@/lib/industries-content";
+import { industryIcon } from "@/lib/industry-icons";
 
 type LocationIndustriesProps = {
   h2: string;
@@ -9,35 +12,28 @@ type LocationIndustriesProps = {
 
 export function LocationIndustries({ h2, industries }: LocationIndustriesProps) {
   return (
-    <section
-      aria-labelledby="location-industries-heading"
-      className="bg-neutral-50 px-6 py-20 sm:py-24 lg:py-32"
-    >
-      <div className="mx-auto max-w-7xl">
-        <h2
-          id="location-industries-heading"
-          className="font-serif text-3xl font-medium tracking-tight text-black sm:text-4xl lg:text-5xl"
-        >
-          {h2}
-        </h2>
-
-        <div className="mt-10 flex flex-wrap gap-4">
-          {industries.map((slug) => {
-            const industry = getIndustryBySlug(slug);
-            if (!industry) return null;
-
-            return (
+    <DarkSection id="location-industries-heading" eyebrow="Industries" heading={h2}>
+      <ul className="flex flex-wrap gap-3">
+        {industries.map((slug) => {
+          const industry = getIndustryBySlug(slug);
+          if (!industry) return null;
+          const Icon = industryIcon(industry.icon);
+          return (
+            <li key={slug}>
               <Link
-                key={slug}
                 href={`/industries/${industry.slug}`}
-                className="rounded-full border border-neutral-200/60 bg-white px-5 py-3 text-sm font-medium text-black transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
+                className="group flex items-center gap-3 rounded-full border border-white/15 py-2.5 pr-5 pl-2.5 text-white transition-colors duration-300 hover:border-white hover:bg-white hover:text-black"
               >
-                {industry.name}
+                <span className="flex size-9 items-center justify-center rounded-full border border-white/20 transition-colors group-hover:border-black/20">
+                  <Icon className="size-4" aria-hidden="true" />
+                </span>
+                <span className="text-base font-light">{industry.name}</span>
+                <ArrowUpRight className="size-4 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
               </Link>
-            );
-          })}
-        </div>
-      </div>
-    </section>
+            </li>
+          );
+        })}
+      </ul>
+    </DarkSection>
   );
 }

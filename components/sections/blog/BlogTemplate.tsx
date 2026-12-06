@@ -38,7 +38,7 @@ export function BlogTemplate({ blog }: BlogTemplateProps) {
       <BlogHero blog={blog} />
       <ReadingProgressBar articleId={ARTICLE_ID} />
 
-      <div id={ARTICLE_ID} className="bg-white px-6 py-12">
+      <div id={ARTICLE_ID} className="px-6 py-12">
         <div
           className={
             tocSection
