@@ -9,7 +9,7 @@ const sameAs = [
   siteConfig.social.twitter.href,
 ];
 
-/** Organization schema describing Vertexa Digitals as a business entity. */
+/** Organization schema describing Vertexa Marketing as a business entity. */
 export function getOrganizationSchema() {
   return {
     "@context": "https://schema.org",
@@ -17,7 +17,7 @@ export function getOrganizationSchema() {
     "@id": `${siteConfig.url}/#organization`,
     name: siteConfig.name,
     legalName: siteConfig.name,
-    alternateName: ["Vertexa", "Vertexa Digital", "Vertexa Digitals Agency"],
+    alternateName: ["Vertexa", "Vertexa Digital", "Vertexa Marketing Agency"],
     slogan: siteConfig.tagline,
     brand: {
       "@type": "Brand",
@@ -104,7 +104,7 @@ export function getWebsiteSchema() {
     "@type": "WebSite",
     "@id": `${siteConfig.url}/#website`,
     name: siteConfig.name,
-    alternateName: ["Vertexa Digitals Agency", "Vertexa Digital"],
+    alternateName: ["Vertexa Marketing Agency", "Vertexa Digital"],
     url: siteConfig.url,
     description: "Premium digital agency for ambitious global brands",
     publisher: {

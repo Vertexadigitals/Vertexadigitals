@@ -3,7 +3,9 @@
 import { motion } from "framer-motion";
 import { Eye, Globe, Target, Users, type LucideIcon } from "lucide-react";
 
-import { fadeInUp, staggerContainer } from "@/lib/motion";
+import { cn } from "@/lib/utils";
+import { Eyebrow, Reveal } from "@/components/home/primitives";
+import { Orb, Stars } from "@/components/home/shapes";
 
 type Reason = {
   icon: LucideIcon;
@@ -38,57 +40,103 @@ const reasons: Reason[] = [
   },
 ];
 
+/** Glowing core with expanding ripples — the hub the reasons connect to. */
+function Core() {
+  return (
+    <div aria-hidden="true" className="relative mx-auto flex size-64 items-center justify-center xl:size-72">
+      {[0, 1.2, 2.4].map((d) => (
+        <span
+          key={d}
+          className="absolute inset-[18%] animate-ripple rounded-full border border-white/40 motion-reduce:hidden"
+          style={{ animationDelay: `${d}s` }}
+        />
+      ))}
+      <span className="absolute inset-[20%] rounded-full bg-(--fig-glow) opacity-25 blur-3xl" />
+      <Orb className="relative size-[58%] animate-float motion-reduce:animate-none" />
+      <span className="absolute inset-0 animate-spin-slower rounded-full border border-dashed border-white/15 motion-reduce:animate-none" />
+    </div>
+  );
+}
+
+function ReasonCard({ reason, align, index }: { reason: Reason; align: "left" | "right"; index: number }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: align === "right" ? -40 : 40 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, amount: 0.4 }}
+      transition={{ duration: 0.9, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
+      className={cn(
+        "group relative rounded-[2rem] border border-white/10 bg-white/2 p-7 transition-colors duration-500 hover:border-white/30 hover:bg-white/5",
+        align === "right" ? "lg:text-right" : "lg:text-left"
+      )}
+    >
+      {/* Connector toward the core (desktop) — lights up on hover */}
+      <span
+        aria-hidden="true"
+        className={cn(
+          "absolute top-1/2 hidden h-px w-12 bg-white/15 transition-colors duration-500 group-hover:bg-white lg:block xl:w-16",
+          align === "right" ? "left-full" : "right-full"
+        )}
+      >
+        <span
+          className={cn(
+            "absolute top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-white",
+            align === "right" ? "right-0" : "left-0"
+          )}
+        />
+      </span>
+
+      <div className={cn("flex items-center gap-4", align === "right" && "lg:flex-row-reverse")}>
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-white/25 transition-colors duration-500 group-hover:border-white group-hover:bg-white group-hover:text-black">
+          <reason.icon className="size-4.5" aria-hidden="true" />
+        </span>
+        <h3 className="text-xl font-light text-white">{reason.title}</h3>
+      </div>
+      <p className="mt-4 text-sm leading-relaxed text-neutral-400">{reason.description}</p>
+    </motion.div>
+  );
+}
+
 export function WhyVertexa() {
   return (
-    <section aria-labelledby="why-heading" className="bg-neutral-50 px-6 py-16 sm:py-20 lg:py-24">
+    <section
+      aria-labelledby="why-heading"
+      className="relative isolate overflow-clip px-6 py-24 sm:py-32"
+    >
+      <Stars count={14} seed={33} />
       <div className="mx-auto max-w-7xl">
-        <p className="text-xs font-semibold tracking-[0.2em] text-neutral-500 uppercase">
-          Why Vertexa
-        </p>
-        <h2
-          id="why-heading"
-          className="mt-4 max-w-3xl font-serif text-3xl font-medium tracking-tight text-black sm:text-4xl lg:text-5xl"
-        >
-          Why ambitious global brands choose our digital agency
-        </h2>
-        <p className="mt-6 max-w-2xl text-base text-neutral-600 md:text-lg">
-          We&apos;re a small team by design. That&apos;s not a limitation —
-          it&apos;s our edge. Every founder is hands-on. Every client gets
-          senior attention. Every project meets the standards we&apos;d want
-          for our own brand. It&apos;s the same reason ambitious companies
-          choose a senior-led digital agency over a bloated network shop —
-          they want the people who pitch the work to be the people who ship
-          it.
-        </p>
+        <Reveal className="mx-auto max-w-3xl text-center">
+          <Eyebrow>Why Vertexa</Eyebrow>
+          <h2
+            id="why-heading"
+            className="mt-6 text-4xl leading-[1.05] font-light tracking-tight text-white sm:text-5xl lg:text-6xl"
+          >
+            Why ambitious global brands choose our digital agency
+          </h2>
+          <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-neutral-400 sm:text-base">
+            We&apos;re a small team by design. That&apos;s not a limitation —
+            it&apos;s our edge. Every founder is hands-on. Every client gets
+            senior attention. Every project meets the standards we&apos;d want
+            for our own brand. It&apos;s the same reason ambitious companies
+            choose a senior-led digital agency over a bloated network shop —
+            they want the people who pitch the work to be the people who ship
+            it.
+          </p>
+        </Reveal>
 
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={staggerContainer}
-          className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2"
-        >
-          {reasons.map((reason) => (
-            <motion.div
-              key={reason.title}
-              variants={fadeInUp}
-              className="rounded-xl border border-neutral-200/60 bg-white p-6 sm:p-8"
-            >
-              <div className="inline-flex rounded-lg bg-neutral-100 p-2.5">
-                <reason.icon
-                  className="size-5 text-neutral-700"
-                  aria-hidden="true"
-                />
-              </div>
-              <h3 className="mt-4 font-serif text-xl font-medium text-black">
-                {reason.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-                {reason.description}
-              </p>
-            </motion.div>
-          ))}
-        </motion.div>
+        <div className="mt-16 grid items-center gap-6 lg:grid-cols-[1fr_auto_1fr] lg:gap-x-16 xl:gap-x-20">
+          <div className="flex flex-col gap-6 lg:order-1">
+            <ReasonCard reason={reasons[0]} align="right" index={0} />
+            <ReasonCard reason={reasons[1]} align="right" index={1} />
+          </div>
+          <div className="order-first py-6 lg:order-2 lg:py-0">
+            <Core />
+          </div>
+          <div className="flex flex-col gap-6 lg:order-3">
+            <ReasonCard reason={reasons[2]} align="left" index={2} />
+            <ReasonCard reason={reasons[3]} align="left" index={3} />
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -83,7 +83,7 @@ export function BlogHeroImage({
           letterSpacing="0.35em"
           fill={fg}
         >
-          DIGITALS
+          MARKETING
         </text>
 
         {/* Category — top right */}
@@ -142,7 +142,7 @@ export function BlogHeroImage({
           letterSpacing="0.2em"
           fill={accent}
         >
-          VERTEXADIGITALS.COM
+          VERTEXAMARKETING.COM
         </text>
 
         {/* Accent bar — bottom left */}

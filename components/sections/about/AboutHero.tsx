@@ -11,7 +11,7 @@ export function AboutHero() {
     >
       <div className="mx-auto max-w-3xl">
         <p className="text-xs font-semibold tracking-[0.2em] text-neutral-500 uppercase">
-          About Vertexa Digitals
+          About Vertexa Marketing
         </p>
         <h1
           id="about-hero-heading"

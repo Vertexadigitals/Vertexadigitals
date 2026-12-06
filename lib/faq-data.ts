@@ -5,7 +5,7 @@ export type HomepageFaq = {
 
 export const homepageFaqs: HomepageFaq[] = [
   {
-    question: "Where is Vertexa Digitals based and which countries do you serve?",
+    question: "Where is Vertexa Marketing based and which countries do you serve?",
     answer:
       "We're headquartered in India and operate fully remotely. While we're geographically based in India, we exclusively serve clients in the United States, United Kingdom, European Union, Australia, and other international markets. Our processes, communication, and quality standards are built for global business.",
   },

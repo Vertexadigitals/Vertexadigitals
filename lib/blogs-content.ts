@@ -99,7 +99,7 @@ export const blogPosts: BlogPost[] = [
     readTime: 22,
     category: "Digital Marketing",
     tags: ["Performance Marketing", "Google Ads", "Meta Ads", "LinkedIn Ads", "ROAS"],
-    authorName: "Vertexa Digitals Team",
+    authorName: "Vertexa Marketing Team",
 
     primaryKeyword: "performance marketing guide 2026",
     secondaryKeywords: [
@@ -487,7 +487,7 @@ export const blogPosts: BlogPost[] = [
     midArticleCta: {
       heading: "Need a performance marketing partner that delivers measurable ROAS?",
       subheading:
-        "Vertexa Digitals manages performance marketing campaigns for ambitious global brands across the US, UK, EU, and Australia.",
+        "Vertexa Marketing manages performance marketing campaigns for ambitious global brands across the US, UK, EU, and Australia.",
       buttonText: "Start a project",
       buttonLink: "/contact",
     },
@@ -568,7 +568,7 @@ export const blogPosts: BlogPost[] = [
     readTime: 20,
     category: "Web Development",
     tags: ["Web Development", "Hiring an Agency", "Project Management", "Pricing"],
-    authorName: "Vertexa Digitals Team",
+    authorName: "Vertexa Marketing Team",
 
     primaryKeyword: "how to choose a web development agency",
     secondaryKeywords: [
@@ -938,7 +938,7 @@ export const blogPosts: BlogPost[] = [
     midArticleCta: {
       heading: "Tired of agencies that overpromise and underdeliver?",
       subheading:
-        "Vertexa Digitals is a senior-led web development team — the people who scope your project are the same people who build it.",
+        "Vertexa Marketing is a senior-led web development team — the people who scope your project are the same people who build it.",
       buttonText: "Talk to us",
       buttonLink: "/contact",
     },
@@ -1019,7 +1019,7 @@ export const blogPosts: BlogPost[] = [
     readTime: 18,
     category: "Web Development",
     tags: ["Web Development", "Pricing", "Budgeting", "Website Cost"],
-    authorName: "Vertexa Digitals Team",
+    authorName: "Vertexa Marketing Team",
 
     primaryKeyword: "website cost 2026",
     secondaryKeywords: [
@@ -1447,7 +1447,7 @@ export const blogPosts: BlogPost[] = [
     readTime: 26,
     category: "SEO",
     tags: ["Technical SEO", "SEO Audit", "Core Web Vitals", "Site Architecture", "Schema Markup"],
-    authorName: "Vertexa Digitals Team",
+    authorName: "Vertexa Marketing Team",
 
     primaryKeyword: "technical seo audit checklist",
     secondaryKeywords: [
@@ -1806,7 +1806,7 @@ export const blogPosts: BlogPost[] = [
     midArticleCta: {
       heading: "Want a real technical SEO audit, not just a checklist?",
       subheading:
-        "Vertexa Digitals runs full technical SEO audits for ambitious global brands — prioritized, specific, and tied to your actual traffic and revenue impact.",
+        "Vertexa Marketing runs full technical SEO audits for ambitious global brands — prioritized, specific, and tied to your actual traffic and revenue impact.",
       buttonText: "Request an audit",
       buttonLink: "/contact",
     },
@@ -1882,7 +1882,7 @@ export const blogPosts: BlogPost[] = [
     readTime: 21,
     category: "SEO",
     tags: ["International SEO", "hreflang", "Global SEO", "Localization", "Link Building"],
-    authorName: "Vertexa Digitals Team",
+    authorName: "Vertexa Marketing Team",
 
     primaryKeyword: "international seo strategy",
     secondaryKeywords: [
@@ -2254,7 +2254,7 @@ export const blogPosts: BlogPost[] = [
     midArticleCta: {
       heading: "Expanding into new markets and need SEO that actually accounts for it?",
       subheading:
-        "Vertexa Digitals builds international SEO strategy for ambitious brands serving the US, UK, EU, and Australia — properly localized, properly configured, measured per market.",
+        "Vertexa Marketing builds international SEO strategy for ambitious brands serving the US, UK, EU, and Australia — properly localized, properly configured, measured per market.",
       buttonText: "Talk to our SEO team",
       buttonLink: "/contact",
     },
@@ -2337,7 +2337,7 @@ export const blogPosts: BlogPost[] = [
     readTime: 15,
     category: "SEO",
     tags: ["SaaS SEO", "B2B SEO", "SaaS Marketing", "Content Strategy", "Technical SEO"],
-    authorName: "Vertexa Digitals Team",
+    authorName: "Vertexa Marketing Team",
 
     primaryKeyword: "saas seo guide 2026",
     secondaryKeywords: [
@@ -2665,7 +2665,7 @@ export const blogPosts: BlogPost[] = [
     midArticleCta: {
       heading: "Need a SaaS SEO partner with a B2B track record?",
       subheading:
-        "Vertexa Digitals builds SaaS SEO programs for ambitious B2B software companies — from keyword strategy to content production to technical audits.",
+        "Vertexa Marketing builds SaaS SEO programs for ambitious B2B software companies — from keyword strategy to content production to technical audits.",
       buttonText: "Start a project",
       buttonLink: "/contact",
     },
@@ -2729,7 +2729,7 @@ export const blogPosts: BlogPost[] = [
     readTime: 12,
     category: "Mobile Development",
     tags: ["Mobile App Development", "iOS", "Android", "React Native", "Flutter", "App Cost"],
-    authorName: "Vertexa Digitals Team",
+    authorName: "Vertexa Marketing Team",
 
     primaryKeyword: "mobile app development cost 2026",
     secondaryKeywords: [
@@ -3009,7 +3009,7 @@ export const blogPosts: BlogPost[] = [
     midArticleCta: {
       heading: "Planning a mobile app and need honest cost guidance?",
       subheading:
-        "Vertexa Digitals builds iOS, Android, and cross-platform mobile apps for ambitious brands. We'll scope your project honestly and build only what you actually need.",
+        "Vertexa Marketing builds iOS, Android, and cross-platform mobile apps for ambitious brands. We'll scope your project honestly and build only what you actually need.",
       buttonText: "Start a project",
       buttonLink: "/contact",
     },
@@ -3072,7 +3072,7 @@ export const blogPosts: BlogPost[] = [
     readTime: 13,
     category: "Branding & Design",
     tags: ["Brand Identity", "Startup Branding", "Logo Design", "Design Systems", "Brand Strategy", "Visual Identity"],
-    authorName: "Vertexa Digitals Team",
+    authorName: "Vertexa Marketing Team",
 
     primaryKeyword: "brand identity strategy startups",
     secondaryKeywords: [
@@ -3320,7 +3320,7 @@ export const blogPosts: BlogPost[] = [
     midArticleCta: {
       heading: "Building a startup brand that needs to scale?",
       subheading:
-        "Vertexa Digitals builds brand identities for ambitious companies — strategy, visual identity, design systems, and the documentation that holds it all together.",
+        "Vertexa Marketing builds brand identities for ambitious companies — strategy, visual identity, design systems, and the documentation that holds it all together.",
       buttonText: "Start a project",
       buttonLink: "/contact",
     },
@@ -3383,7 +3383,7 @@ export const blogPosts: BlogPost[] = [
     readTime: 14,
     category: "Web Development",
     tags: ["Shopify", "Ecommerce Development", "Shopify Plus", "Headless Commerce", "Web Development", "Platform Comparison"],
-    authorName: "Vertexa Digitals Team",
+    authorName: "Vertexa Marketing Team",
 
     primaryKeyword: "shopify vs custom ecommerce development",
     secondaryKeywords: [
@@ -3656,7 +3656,7 @@ export const blogPosts: BlogPost[] = [
     midArticleCta: {
       heading: "Not sure which platform is right for your ecommerce brand?",
       subheading:
-        "Vertexa Digitals builds on both Shopify and custom ecommerce platforms. We'll give you a straight assessment of which one fits your requirements — without a platform preference baked in.",
+        "Vertexa Marketing builds on both Shopify and custom ecommerce platforms. We'll give you a straight assessment of which one fits your requirements — without a platform preference baked in.",
       buttonText: "Start a project",
       buttonLink: "/contact",
     },
@@ -3720,7 +3720,7 @@ export const blogPosts: BlogPost[] = [
     readTime: 14,
     category: "Digital Marketing",
     tags: ["LinkedIn Ads", "B2B Marketing", "Lead Generation", "Performance Marketing", "Paid Social", "B2B Advertising"],
-    authorName: "Vertexa Digitals Team",
+    authorName: "Vertexa Marketing Team",
 
     primaryKeyword: "linkedin ads b2b lead generation 2026",
     secondaryKeywords: [
@@ -4009,7 +4009,7 @@ export const blogPosts: BlogPost[] = [
     midArticleCta: {
       heading: "Need a LinkedIn Ads program built for qualified B2B pipeline?",
       subheading:
-        "Vertexa Digitals manages LinkedIn Ads for ambitious B2B brands — targeting strategy, creative, landing pages, and the measurement framework that makes it accountable.",
+        "Vertexa Marketing manages LinkedIn Ads for ambitious B2B brands — targeting strategy, creative, landing pages, and the measurement framework that makes it accountable.",
       buttonText: "Start a project",
       buttonLink: "/contact",
     },

@@ -17,10 +17,10 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata: Metadata = generateSeoMetadata({
   title: "Contact Us — Start Your Project",
   description:
-    "Get in touch with Vertexa Digitals. Tell us about your project — web development, mobile apps, SEO, paid ads, branding, or content. We respond within 24 hours.",
+    "Get in touch with Vertexa Marketing. Tell us about your project — web development, mobile apps, SEO, paid ads, branding, or content. We respond within 24 hours.",
   canonical: "/contact",
   keywords: [
-    "contact vertexa digitals",
+    "contact vertexa marketing",
     "hire a digital agency",
     "digital agency quote",
     "web development quote",
@@ -33,7 +33,7 @@ export default function ContactPage() {
   const contactUrl = `${siteConfig.url}/contact`;
 
   const contactPageSchema = getContactPageSchema({
-    name: "Contact Vertexa Digitals",
+    name: "Contact Vertexa Marketing",
     description: siteConfig.description,
     url: contactUrl,
   });

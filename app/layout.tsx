@@ -23,16 +23,16 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   ...generateSeoMetadata({
-    title: "Vertexa Digitals | Your Complete Digital Growth Partner",
+    title: "Vertexa Marketing | Your Complete Digital Growth Partner",
     description:
       "We design, build, and scale digital experiences for ambitious brands across the US, UK, EU, and Australia. Web development, mobile apps, SEO, paid ads, branding, and content.",
     canonical: "/",
   }),
   // Overrides the plain string above with the template Next.js uses to
-  // suffix every other page's <title> with " | Vertexa Digitals".
+  // suffix every other page's <title> with " | Vertexa Marketing".
   title: {
-    default: "Vertexa Digitals | Your Complete Digital Growth Partner",
-    template: "%s | Vertexa Digitals",
+    default: "Vertexa Marketing | Your Complete Digital Growth Partner",
+    template: "%s | Vertexa Marketing",
   },
   // Explicit alongside the app/ icon file conventions (favicon.ico,
   // icon.png, apple-icon.png) as a defensive second source for crawlers —

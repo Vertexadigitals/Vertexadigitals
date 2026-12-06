@@ -10,10 +10,10 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata: Metadata = generateSeoMetadata({
   title: "Terms of Service",
   description:
-    "Terms and conditions for using Vertexa Digitals services. Read before engaging us for any digital project.",
+    "Terms and conditions for using Vertexa Marketing services. Read before engaging us for any digital project.",
   canonical: "/terms",
   keywords: [
-    "vertexa digitals terms of service",
+    "vertexa marketing terms of service",
     "terms and conditions",
     "service agreement",
     "agency contract terms",
@@ -26,7 +26,7 @@ export default function TermsPage() {
   const webPageSchema = getWebPageSchema({
     name: "Terms of Service",
     description:
-      "Terms and conditions for using Vertexa Digitals services.",
+      "Terms and conditions for using Vertexa Marketing services.",
     url: pageUrl,
   });
 

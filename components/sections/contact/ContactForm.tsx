@@ -322,7 +322,8 @@ export function ContactForm() {
 
       {submitError && (
         <p role="alert" className="text-xs text-red-600">
-          Something went wrong sending your message. Please try again.
+          Something went wrong sending your message. Please try again,
+          or email us at {siteConfig.contact.email}.
         </p>
       )}
 

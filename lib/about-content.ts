@@ -28,7 +28,7 @@ export const founders: Founder[] = [
 ];
 
 export const originStoryParagraphs: string[] = [
-  "Vertexa Digitals didn't start as a business plan — it started as four people who'd each spent years working inside agencies, freelancing, or building products, and kept running into the same frustration: most digital agencies are built to maximize billable hours, not client outcomes. We watched good work get diluted by account management layers, project scope creep that nobody pushed back on, and reporting designed to look good rather than tell the truth, until the work itself stopped being the point.",
+  "Vertexa Marketing didn't start as a business plan — it started as four people who'd each spent years working inside agencies, freelancing, or building products, and kept running into the same frustration: most digital agencies are built to maximize billable hours, not client outcomes. We watched good work get diluted by account management layers, project scope creep that nobody pushed back on, and reporting designed to look good rather than tell the truth, until the work itself stopped being the point.",
   "We started Vertexa with a simple test: would we hire this agency ourselves, with our own money, for something that actually mattered to us? That question ruled out most of the structures common in this industry — junior teams executing senior pitches, services bundled together without real expertise behind each one, retainers that continue regardless of whether they're producing results. We built around four people who each own a discipline completely, not a layer of management between clients and the work.",
   "What started as a handful of small engagements for clients willing to bet on a new team has grown into a studio working with SaaS companies, D2C brands, and B2B firms across the US, UK, EU, and Australia. The mix of services has grown — web development, mobile apps, SEO, performance marketing, branding, content — but the original test hasn't changed. Every new capability we add still has to pass it before we offer it to a single client.",
 ];
@@ -87,7 +87,7 @@ export const whyVertexaDifferentiators: Differentiator[] = [
   {
     title: "Built for International Standards",
     description:
-      "Vertexa Digitals is based in Udaipur, India, but every client we work with is based in the United States, United Kingdom, European Union, or Australia. That's a deliberate choice, not an accident of how the business grew. Serving international markets means holding ourselves to the standards, pricing, and communication norms those markets expect — overlapping working hours, transparent reporting, and a level of polish that doesn't get diluted by serving a dozen different markets with different expectations at once.",
+      "Vertexa Marketing is based in Udaipur, India, but every client we work with is based in the United States, United Kingdom, European Union, or Australia. That's a deliberate choice, not an accident of how the business grew. Serving international markets means holding ourselves to the standards, pricing, and communication norms those markets expect — overlapping working hours, transparent reporting, and a level of polish that doesn't get diluted by serving a dozen different markets with different expectations at once.",
   },
   {
     title: "Specialized for Global Complexity",

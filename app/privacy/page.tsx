@@ -10,10 +10,10 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata: Metadata = generateSeoMetadata({
   title: "Privacy Policy",
   description:
-    "How Vertexa Digitals collects, uses, and protects your personal information. GDPR and CCPA compliant.",
+    "How Vertexa Marketing collects, uses, and protects your personal information. GDPR and CCPA compliant.",
   canonical: "/privacy",
   keywords: [
-    "vertexa digitals privacy policy",
+    "vertexa marketing privacy policy",
     "data protection",
     "GDPR compliance",
     "CCPA compliance",
@@ -27,7 +27,7 @@ export default function PrivacyPage() {
   const webPageSchema = getWebPageSchema({
     name: "Privacy Policy",
     description:
-      "How Vertexa Digitals collects, uses, and protects your personal information.",
+      "How Vertexa Marketing collects, uses, and protects your personal information.",
     url: pageUrl,
   });
 

@@ -20,10 +20,10 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata: Metadata = generateSeoMetadata({
   title: "About Our Founder-Led Digital Agency",
   description:
-    "Vertexa Digitals — four founders building a global digital agency from India for ambitious brands in the US, UK, EU, and Australia.",
+    "Vertexa Marketing — four founders building a global digital agency from India for ambitious brands in the US, UK, EU, and Australia.",
   canonical: "/about",
   keywords: [
-    "about vertexa digitals",
+    "about vertexa marketing",
     "digital agency team",
     "global digital agency",
     "senior-led digital agency",
