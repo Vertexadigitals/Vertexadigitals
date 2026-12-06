@@ -12,10 +12,10 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata: Metadata = generateSeoMetadata({
   title: "Case Studies & Client Outcomes",
   description:
-    "Vertexa Digitals case studies are in progress as we deliver work for our launch clients. Email us directly for relevant samples in the meantime.",
+    "Vertexa Marketing case studies are in progress as we deliver work for our launch clients. Email us directly for relevant samples in the meantime.",
   canonical: "/resources/case-studies",
   keywords: [
-    "vertexa digitals case studies",
+    "vertexa marketing case studies",
     "digital agency case studies",
     "client outcomes",
   ],

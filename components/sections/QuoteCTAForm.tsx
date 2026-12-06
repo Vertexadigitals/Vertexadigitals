@@ -39,10 +39,10 @@ const quoteFormSchema = z.object({
 type QuoteFormValues = z.infer<typeof quoteFormSchema>;
 
 const inputClassName =
-  "h-auto w-full rounded-lg border-neutral-200 bg-white px-4 py-3 text-sm placeholder:text-neutral-500 focus-visible:border-neutral-900 focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-1 transition-all duration-150 data-[size=default]:h-auto";
+  "h-auto w-full rounded-lg border-neutral-200 bg-white px-4 py-3 text-sm placeholder:text-neutral-500 focus-visible:border-neutral-900 focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-1 transition-all duration-150 data-[size=default]:h-auto dark:border-white/15 dark:bg-white/5 dark:text-white dark:placeholder:text-neutral-500 dark:focus-visible:border-white dark:focus-visible:ring-white/30 dark:focus-visible:ring-offset-0";
 
 const labelClassName =
-  "text-xs font-medium tracking-wider text-neutral-700 uppercase";
+  "text-xs font-medium tracking-wider text-neutral-700 uppercase dark:text-neutral-400";
 
 // Defined outside the component so the impure Date.now() call happens in an
 // event-handler-only code path the React Compiler's purity check can verify
@@ -91,13 +91,13 @@ export default function QuoteCTAForm() {
     return (
       <div role="status" className="py-12 text-center">
         <CheckCircle2
-          className="mx-auto size-10 text-neutral-900"
+          className="mx-auto size-10 text-neutral-900 dark:text-white"
           aria-hidden="true"
         />
-        <p className="mt-4 font-serif text-2xl font-medium text-neutral-900">
+        <p className="mt-4 font-serif text-2xl font-medium text-neutral-900 dark:font-sans dark:font-light dark:text-white">
           Got it.
         </p>
-        <p className="mt-2 text-sm text-neutral-600">
+        <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
           We&apos;ll be in touch within 24-48 hours.
         </p>
       </div>
@@ -106,10 +106,10 @@ export default function QuoteCTAForm() {
 
   return (
     <>
-      <h3 className="text-center font-serif text-2xl font-medium text-neutral-900 sm:text-3xl">
+      <h3 className="text-center font-serif text-2xl font-medium text-neutral-900 sm:text-3xl dark:font-sans dark:font-light dark:text-white">
         Get Your Free Quote
       </h3>
-      <p className="mt-2 mb-8 text-center text-sm text-neutral-500">
+      <p className="mt-2 mb-8 text-center text-sm text-neutral-500 dark:text-neutral-400">
         Start your project today — no obligation
       </p>
 
@@ -139,7 +139,7 @@ export default function QuoteCTAForm() {
               <p
                 id="qc-firstName-error"
                 role="alert"
-                className="mt-1 text-xs text-red-600"
+                className="mt-1 text-xs text-red-600 dark:text-red-400"
               >
                 {errors.firstName.message}
               </p>
@@ -163,7 +163,7 @@ export default function QuoteCTAForm() {
               <p
                 id="qc-lastName-error"
                 role="alert"
-                className="mt-1 text-xs text-red-600"
+                className="mt-1 text-xs text-red-600 dark:text-red-400"
               >
                 {errors.lastName.message}
               </p>
@@ -188,7 +188,7 @@ export default function QuoteCTAForm() {
             <p
               id="qc-email-error"
               role="alert"
-              className="mt-1 text-xs text-red-600"
+              className="mt-1 text-xs text-red-600 dark:text-red-400"
             >
               {errors.email.message}
             </p>
@@ -244,7 +244,7 @@ export default function QuoteCTAForm() {
             <p
               id="qc-service-error"
               role="alert"
-              className="mt-1 text-xs text-red-600"
+              className="mt-1 text-xs text-red-600 dark:text-red-400"
             >
               {errors.service.message}
             </p>
@@ -271,7 +271,7 @@ export default function QuoteCTAForm() {
             <p
               id="qc-details-error"
               role="alert"
-              className="mt-1 text-xs text-red-600"
+              className="mt-1 text-xs text-red-600 dark:text-red-400"
             >
               {errors.details.message}
             </p>
@@ -279,9 +279,9 @@ export default function QuoteCTAForm() {
         </div>
 
         {submitError && (
-          <p role="alert" className="text-xs text-red-600">
+          <p role="alert" className="text-xs text-red-600 dark:text-red-400">
             Something went wrong sending your request. Please try
-            again.
+            again, or email us at {siteConfig.contact.email}.
           </p>
         )}
 
@@ -289,7 +289,7 @@ export default function QuoteCTAForm() {
           type="submit"
           disabled={isSubmitting}
           aria-busy={isSubmitting}
-          className="mt-1 h-auto w-full justify-center gap-2 rounded-lg bg-neutral-900 px-6 py-4 text-base font-medium text-white transition-colors hover:bg-black disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-1 h-auto w-full justify-center gap-2 rounded-lg bg-neutral-900 px-6 py-4 text-base font-medium text-white transition-colors hover:bg-black disabled:cursor-not-allowed disabled:opacity-60 dark:rounded-full dark:bg-white dark:text-black dark:hover:bg-neutral-200"
         >
           {isSubmitting ? (
             <>
@@ -304,9 +304,9 @@ export default function QuoteCTAForm() {
           )}
         </Button>
 
-        <p className="mt-2 text-center text-xs text-neutral-500">
+        <p className="mt-2 text-center text-xs text-neutral-500 dark:text-neutral-400">
           24-48 hour response &middot; No spam, ever &middot; Senior-led delivery.{" "}
-          <Link href="/privacy" className="underline underline-offset-2 hover:text-neutral-700">
+          <Link href="/privacy" className="underline underline-offset-2 hover:text-neutral-700 dark:hover:text-white">
             Privacy Policy
           </Link>
           .

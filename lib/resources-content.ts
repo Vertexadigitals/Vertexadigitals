@@ -24,7 +24,7 @@ export const resourcesHubContent: ResourcesHubContent = {
   hero: {
     h1: "Resources & Insights",
     subheadline:
-      "A growing collection of writing and client work from the Vertexa Digitals team — built deliberately, not rushed out to hit a publishing quota. Most of it is still in progress, and we'd rather tell you that directly than fake a content library that doesn't exist yet. Both sections below explain exactly where things stand and what to expect as they fill in.",
+      "A growing collection of writing and client work from the Vertexa Marketing team — built deliberately, not rushed out to hit a publishing quota. Most of it is still in progress, and we'd rather tell you that directly than fake a content library that doesn't exist yet. Both sections below explain exactly where things stand and what to expect as they fill in.",
   },
   cards: [
     {
@@ -83,7 +83,7 @@ export const caseStudiesPlaceholderContent: CaseStudiesPlaceholderContent = {
     paragraphs: [
       "We're currently delivering work for our launch clients, and a real case study needs a real, verifiable outcome behind it — not a project still in its first few weeks of execution. Publishing a case study before we have honest results to show would undercut the entire point of having one.",
       "This isn't a permanent state. As soon as we have client work with measurable, attributable outcomes we can share responsibly (and with client permission), we'll publish it here. Until then, we'd rather have an honest, direct conversation about what we can do for you than point you toward a fabricated success story.",
-      "If you're evaluating us and want to see how we think about a problem similar to yours, email us at info@vertexadigitals.com and we'll walk you through relevant examples of our process, even if they haven't been formalized into a published case study yet.",
+      "If you're evaluating us and want to see how we think about a problem similar to yours, email us at contact@vertexamarketing.com and we'll walk you through relevant examples of our process, even if they haven't been formalized into a published case study yet.",
       "We'd also rather lose a prospective client who needs to see a polished case study right now than win one by publishing something misleading. If proof of past results is a hard requirement on your end before moving forward, we understand, and we'd rather you know that limitation upfront than discover it later.",
       "What we can offer in the meantime is a direct walkthrough of our actual process — the audit methodology, the strategic frameworks, and the kind of reasoning that will eventually show up in these case studies once we have outcomes to attach to them.",
     ],

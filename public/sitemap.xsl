@@ -4,7 +4,7 @@
 <xsl:template match="/">
 <html lang="en">
 <head>
-<title>XML Sitemap — Vertexa Digitals</title>
+<title>XML Sitemap — Vertexa Marketing</title>
 <meta charset="UTF-8"/>
 <meta name="robots" content="noindex"/>
 <style>
@@ -106,7 +106,7 @@
       </xsl:for-each>
     </tbody>
   </table>
-  <footer>Vertexa Digitals</footer>
+  <footer>Vertexa Marketing</footer>
 </div>
 </body>
 </html>

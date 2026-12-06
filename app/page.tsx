@@ -9,6 +9,7 @@ import { Process } from "@/components/sections/Process";
 import { WhoWeServe } from "@/components/sections/WhoWeServe";
 import { HomepageFAQ } from "@/components/sections/HomepageFAQ";
 import { FinalCTA } from "@/components/sections/FinalCTA";
+import { HomeShell } from "@/components/home/HomeShell";
 import { generateSeoMetadata } from "@/lib/seo";
 import {
   getBreadcrumbSchema,
@@ -25,14 +26,14 @@ import { homepageFaqs } from "@/lib/faq-data";
 // layout's `title.default`, which is this exact same branded string.
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- destructured only to omit it below
 const { title: _homeTitle, ...homeMetadata } = generateSeoMetadata({
-  title: "Vertexa Digitals | Your Complete Digital Growth Partner",
+  title: "Vertexa Marketing | Your Complete Digital Growth Partner",
   description:
     "Premium digital agency for ambitious global brands: web development, mobile apps, SEO, performance marketing, branding & content. US, UK, EU, Australia.",
   canonical: "/",
   keywords: [
-    "Vertexa Digitals",
+    "Vertexa Marketing",
     "Vertexa",
-    "Vertexa Digitals Agency",
+    "Vertexa Marketing Agency",
     "Vertexa digital agency",
     "digital agency",
     "web development agency",
@@ -65,14 +66,16 @@ export default function Home() {
   return (
     <>
       <JsonLd data={[getHomeWebPageSchema(), itemListSchema, faqSchema, breadcrumbSchema]} />
-      <Hero />
-      <Introduction />
-      <ServicesGrid />
-      <WhyVertexa />
-      <Process />
-      <WhoWeServe />
-      <HomepageFAQ />
-      <FinalCTA />
+      <HomeShell>
+        <Hero />
+        <Introduction />
+        <ServicesGrid />
+        <WhyVertexa />
+        <Process />
+        <WhoWeServe />
+        <HomepageFAQ />
+        <FinalCTA />
+      </HomeShell>
     </>
   );
 }

@@ -3,8 +3,30 @@ import { BrevoClient, BrevoError } from "@getbrevo/brevo";
 import { siteConfig } from "@/lib/site-config";
 import { renderLeadNotificationEmail } from "@/lib/email-templates/lead-notification";
 import { renderAuditNotificationEmail } from "@/lib/email-templates/audit-notification";
+import { renderLeadConfirmationEmail } from "@/lib/email-templates/lead-confirmation";
+import {
+  renderAuditConfirmationEmail,
+  type AuditConfirmationEmailData,
+} from "@/lib/email-templates/audit-confirmation";
 
-export const VERTEXA_WEBSITE_LEADS_LIST_ID = 6;
+// Brevo contact list that every website lead is added to: the list's ID
+// from Contacts → Lists (the # column). Either variable name works.
+export const VERTEXA_WEBSITE_LEADS_LIST_ID = Number(
+  process.env.BREVO_LEADS_LIST_ID ?? process.env.BREVO_LIST_ID ?? 3
+);
+
+// Inbox that receives every form-submission notification (contact page,
+// quote form, website audit). Server-only: this module never ships to the
+// browser, so the address is not exposed on the site.
+const LEADS_INBOX = "ajay@vertexamarketing.com";
+
+// "From" address for every email the site sends. Must be a verified
+// sender (or on a verified domain) in Brevo.
+const SENDER_EMAIL = siteConfig.contact.email;
+
+// Replies to the automatic emails visitors receive go here, so a visitor
+// who answers their confirmation lands straight in our inbox.
+const REPLY_TO = { email: LEADS_INBOX, name: "Vertexa Marketing" };
 
 export interface LeadData {
   firstName: string;
@@ -23,19 +45,46 @@ const brevo = new BrevoClient({
   apiKey: process.env.BREVO_API_KEY ?? "",
 });
 
-export async function sendLeadNotificationEmail(data: LeadData): Promise<void> {
+/**
+ * Emails the lead to LEADS_INBOX. Resolves to whether Brevo accepted it,
+ * so the API route can tell the visitor when their request did not go
+ * through instead of showing a false success.
+ */
+export async function sendLeadNotificationEmail(data: LeadData): Promise<boolean> {
   try {
     await brevo.transactionalEmails.sendTransacEmail({
       sender: {
-        email: siteConfig.contact.email,
-        name: "Vertexa Digitals Website",
+        email: SENDER_EMAIL,
+        name: "Vertexa Marketing Website",
       },
-      to: [{ email: siteConfig.contact.email }],
+      to: [{ email: LEADS_INBOX }],
+      // "Reply" in the inbox goes straight to the person who submitted.
+      replyTo: { email: data.email, name: `${data.firstName} ${data.lastName}` },
       subject: `New Lead: ${data.firstName} ${data.lastName} - ${data.service}`,
       htmlContent: renderLeadNotificationEmail(data),
     });
+    return true;
   } catch (error) {
     console.error("[Brevo Email Error]", error);
+    return false;
+  }
+}
+
+/**
+ * Automatic "we've received your request" email to the person who
+ * submitted the contact or quote form. Replies go to LEADS_INBOX.
+ */
+export async function sendLeadConfirmationEmail(data: LeadData): Promise<void> {
+  try {
+    await brevo.transactionalEmails.sendTransacEmail({
+      sender: { email: SENDER_EMAIL, name: "Vertexa Marketing" },
+      to: [{ email: data.email, name: `${data.firstName} ${data.lastName}` }],
+      replyTo: REPLY_TO,
+      subject: `We've received your request — ${data.referenceNumber}`,
+      htmlContent: renderLeadConfirmationEmail(data),
+    });
+  } catch (error) {
+    console.error("[Brevo Lead Confirmation Email Error]", error);
   }
 }
 
@@ -173,10 +222,11 @@ export async function sendAuditNotificationEmail(data: AuditLeadData): Promise<v
   try {
     await brevo.transactionalEmails.sendTransacEmail({
       sender: {
-        email: siteConfig.contact.email,
-        name: "Vertexa Digitals Website",
+        email: SENDER_EMAIL,
+        name: "Vertexa Marketing Website",
       },
-      to: [{ email: siteConfig.contact.email }],
+      to: [{ email: LEADS_INBOX }],
+      replyTo: { email: data.email, name: `${data.firstName} ${data.lastName}` },
       subject: `New Audit Lead: ${data.firstName} ${data.lastName} — ${data.websiteUrl} (Grade ${data.overallGrade})`,
       htmlContent: renderAuditNotificationEmail(data),
     });
@@ -185,130 +235,17 @@ export async function sendAuditNotificationEmail(data: AuditLeadData): Promise<v
   }
 }
 
-export interface AuditConfirmationEmailData {
-  firstName: string;
-  email: string;
-  websiteUrl: string;
-  overallGrade: string;
-  overallScore: number;
-  performanceScore: number;
-  seoScore: number;
-  accessibilityScore: number;
-  bestPracticesScore: number;
-}
+export type { AuditConfirmationEmailData };
 
-function scoreColor(score: number): string {
-  if (score >= 90) return "#16a34a";
-  if (score >= 70) return "#ca8a04";
-  if (score >= 50) return "#ea580c";
-  return "#dc2626";
-}
-
-function gradeColor(grade: string): string {
-  const map: Record<string, string> = {
-    A: "#16a34a", B: "#65a30d", C: "#ca8a04", D: "#ea580c", F: "#dc2626",
-  };
-  return map[grade] ?? "#737373";
-}
-
+/** Emails the audit report to the person who ran it. Replies go to LEADS_INBOX. */
 export async function sendAuditConfirmationEmail(data: AuditConfirmationEmailData): Promise<void> {
-  const scoreRow = (label: string, score: number) =>
-    `<tr>
-      <td style="padding:10px 0;border-bottom:1px solid #f5f5f5;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#737373;">${label}</td>
-      <td style="padding:10px 0;border-bottom:1px solid #f5f5f5;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;color:${scoreColor(score)};text-align:right;">${score}/100</td>
-    </tr>`;
-
-  const html = `<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8" /><title>Your Website Audit Report</title></head>
-<body style="margin:0;padding:0;background-color:#f5f5f5;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f5f5f5;padding:32px 16px;">
-    <tr><td align="center">
-      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:12px;overflow:hidden;">
-
-        <!-- Header -->
-        <tr>
-          <td style="background-color:#171717;padding:28px 32px;">
-            <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:20px;color:#ffffff;font-weight:500;">Your Website Audit Report</p>
-            <p style="margin:6px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#a3a3a3;">Vertexa Digitals · Free Performance Audit</p>
-          </td>
-        </tr>
-
-        <!-- Grade banner -->
-        <tr>
-          <td style="padding:28px 32px 0;">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e5e5e5;border-radius:10px;overflow:hidden;">
-              <tr>
-                <td style="padding:20px 24px;background-color:#fafafa;border-right:1px solid #e5e5e5;text-align:center;width:120px;">
-                  <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#a3a3a3;text-transform:uppercase;letter-spacing:0.08em;">Grade</p>
-                  <p style="margin:6px 0 0;font-family:Georgia,'Times New Roman',serif;font-size:48px;font-weight:700;color:${gradeColor(data.overallGrade)};line-height:1;">${data.overallGrade}</p>
-                </td>
-                <td style="padding:20px 24px;">
-                  <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#a3a3a3;text-transform:uppercase;letter-spacing:0.08em;">Overall Score</p>
-                  <p style="margin:4px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:700;color:${scoreColor(data.overallScore)};line-height:1;">${data.overallScore}<span style="font-size:16px;font-weight:400;color:#a3a3a3;">/100</span></p>
-                  <p style="margin:8px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#737373;">${data.websiteUrl}</p>
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
-
-        <!-- Score breakdown -->
-        <tr>
-          <td style="padding:24px 32px 0;">
-            <p style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#a3a3a3;text-transform:uppercase;letter-spacing:0.08em;">Score Breakdown</p>
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-              ${scoreRow("Performance", data.performanceScore)}
-              ${scoreRow("SEO", data.seoScore)}
-              ${scoreRow("Accessibility", data.accessibilityScore)}
-              ${scoreRow("Best Practices", data.bestPracticesScore)}
-            </table>
-          </td>
-        </tr>
-
-        <!-- Body -->
-        <tr>
-          <td style="padding:24px 32px 32px;">
-            <p style="margin:0 0 14px;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#171717;line-height:1.6;">Hi ${data.firstName},</p>
-            <p style="margin:0 0 14px;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#525252;line-height:1.6;">
-              Your free website audit is complete. The scores above are pulled directly from Google PageSpeed Insights and reflect how your site performs for real users on mobile.
-            </p>
-            <p style="margin:0 0 24px;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#525252;line-height:1.6;">
-              Our team can implement every improvement and get you to 90+ — with measurable results. If you'd like a walkthrough of the findings, we're happy to jump on a call.
-            </p>
-            <table role="presentation" cellpadding="0" cellspacing="0">
-              <tr>
-                <td style="border-radius:8px;background-color:#171717;">
-                  <a href="https://vertexadigitals.com/contact" style="display:inline-block;padding:14px 28px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:600;color:#ffffff;text-decoration:none;letter-spacing:0.02em;">
-                    Get a Free Improvement Plan
-                  </a>
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
-
-        <!-- Footer -->
-        <tr>
-          <td style="padding:20px 32px;background-color:#fafafa;border-top:1px solid #e5e5e5;">
-            <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#a3a3a3;">
-              Generated by vertexadigitals.com/audit · Powered by Google PageSpeed Insights · You received this because you requested a free audit.
-            </p>
-          </td>
-        </tr>
-
-      </table>
-    </td></tr>
-  </table>
-</body>
-</html>`;
-
   try {
     await brevo.transactionalEmails.sendTransacEmail({
-      sender: { email: siteConfig.contact.email, name: "Vertexa Digitals" },
+      sender: { email: SENDER_EMAIL, name: "Vertexa Marketing" },
       to: [{ email: data.email, name: data.firstName }],
+      replyTo: REPLY_TO,
       subject: `Your Website Audit Report — Grade ${data.overallGrade} (${data.overallScore}/100)`,
-      htmlContent: html,
+      htmlContent: renderAuditConfirmationEmail(data),
     });
   } catch (error) {
     console.error("[Brevo Audit Confirmation Email Error]", error);

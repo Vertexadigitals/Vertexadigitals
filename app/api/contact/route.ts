@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-import { addContactToBrevoList, sendLeadNotificationEmail } from "@/lib/brevo";
+import {
+  addContactToBrevoList,
+  sendLeadConfirmationEmail,
+  sendLeadNotificationEmail,
+} from "@/lib/brevo";
 import { getClientIp, isRateLimited } from "@/lib/rate-limit";
 
 const contactRequestSchema = z.object({
@@ -42,10 +46,23 @@ export async function POST(request: Request) {
     submissionSource: "Contact Page" as const,
   };
 
-  await Promise.all([
+  const [notified] = await Promise.all([
     sendLeadNotificationEmail(leadData),
     addContactToBrevoList(leadData),
   ]);
+
+  // The notification email is how the lead actually reaches us. If it
+  // failed, say so: the form then shows an error with our email address
+  // instead of a success message for a request nobody will see.
+  if (!notified) {
+    return NextResponse.json(
+      { error: "We couldn't send your request right now." },
+      { status: 502 }
+    );
+  }
+
+  // Only once the lead has reached us: confirm receipt to the visitor.
+  await sendLeadConfirmationEmail(leadData);
 
   return NextResponse.json({ success: true });
 }

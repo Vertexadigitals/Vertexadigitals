@@ -20,7 +20,7 @@ export function Stats() {
     >
       <div className="mx-auto max-w-7xl">
         <h2 id="stats-heading" className="sr-only">
-          Vertexa Digitals in numbers
+          Vertexa Marketing in numbers
         </h2>
 
         <motion.div

@@ -15,7 +15,7 @@ export const metadata: Metadata = generateSeoMetadata({
     "Premium insights for ambitious brands — deep dives into digital strategy, web development, SEO, mobile apps, branding, and content marketing.",
   canonical: "/resources/blogs",
   keywords: [
-    "vertexa digitals blog",
+    "vertexa marketing blog",
     "digital marketing blog",
     "SEO blog",
     "web development blog",

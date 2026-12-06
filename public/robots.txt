@@ -4,4 +4,4 @@ Disallow: /api/
 Allow: /_next/static/
 Allow: /_next/image
 
-Sitemap: https://vertexadigitals.com/sitemap.xml
+Sitemap: https://vertexamarketing.com/sitemap.xml

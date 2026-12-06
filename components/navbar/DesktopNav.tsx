@@ -1,9 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 
 import { cn } from "@/lib/utils";
+import { ActiveDot } from "@/components/navbar/ActiveDot";
 import { NavMenuItem } from "@/components/navbar/NavMenuItem";
 import { ServicesMegaMenu } from "@/components/navbar/ServicesMegaMenu";
 import { IndustriesDropdown } from "@/components/navbar/IndustriesDropdown";
@@ -23,61 +26,85 @@ function NavLinkItem({
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className="group relative py-2 text-sm font-medium text-neutral-700 transition-colors hover:text-black"
+      className={cn(
+        "relative block py-2 text-sm font-medium transition-colors",
+        active
+          ? "text-black dark:text-white"
+          : "text-neutral-600 hover:text-black dark:text-neutral-400 dark:hover:text-white"
+      )}
     >
       {label}
-      <span
-        className={cn(
-          "absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-black transition-transform duration-300 ease-out group-hover:scale-x-100",
-          active && "scale-x-100"
-        )}
-      />
+      <ActiveDot active={active} />
     </Link>
   );
 }
 
+// Desktop links. A soft pill glides behind whichever item the pointer
+// is over (shared layoutId), giving the menu a single moving highlight.
 export function DesktopNav() {
   const pathname = usePathname();
+  const [hovered, setHovered] = useState<string | null>(null);
+
+  const items: { key: string; node: React.ReactNode }[] = [
+    { key: "home", node: <NavLinkItem href="/" label="Home" active={pathname === "/"} /> },
+    { key: "about", node: <NavLinkItem href="/about" label="About" active={pathname === "/about"} /> },
+    {
+      key: "services",
+      node: (
+        <NavMenuItem label="Services" isActive={pathname.startsWith("/services")} panelClassName="left-1/2 -translate-x-1/2">
+          {(close) => <ServicesMegaMenu onNavigate={close} />}
+        </NavMenuItem>
+      ),
+    },
+    {
+      key: "industries",
+      node: (
+        <NavMenuItem label="Industries" isActive={pathname.startsWith("/industries")} panelClassName="left-1/2 -translate-x-1/2">
+          {(close) => <IndustriesDropdown onNavigate={close} />}
+        </NavMenuItem>
+      ),
+    },
+    {
+      key: "locations",
+      node: (
+        <NavMenuItem label="Locations" isActive={pathname.startsWith("/locations")} panelClassName="left-1/2 -translate-x-1/2">
+          {(close) => <LocationsDropdown onNavigate={close} />}
+        </NavMenuItem>
+      ),
+    },
+    {
+      key: "resources",
+      node: (
+        <NavMenuItem label="Resources" isActive={pathname.startsWith("/resources")} panelClassName="right-0">
+          {(close) => <ResourcesDropdown onNavigate={close} />}
+        </NavMenuItem>
+      ),
+    },
+  ];
 
   return (
     <nav
       aria-label="Primary"
-      className="hidden items-center justify-center gap-8 md:flex"
+      onMouseLeave={() => setHovered(null)}
+      className="hidden items-center lg:flex"
     >
-      <NavLinkItem href="/" label="Home" active={pathname === "/"} />
-      <NavLinkItem href="/about" label="About" active={pathname === "/about"} />
-
-      <NavMenuItem
-        label="Services"
-        isActive={pathname.startsWith("/services")}
-        panelClassName="left-1/2 -translate-x-1/2"
-      >
-        {(close) => <ServicesMegaMenu onNavigate={close} />}
-      </NavMenuItem>
-
-      <NavMenuItem
-        label="Industries"
-        isActive={pathname.startsWith("/industries")}
-        panelClassName="left-1/2 -translate-x-1/2"
-      >
-        {(close) => <IndustriesDropdown onNavigate={close} />}
-      </NavMenuItem>
-
-      <NavMenuItem
-        label="Locations"
-        isActive={pathname.startsWith("/locations")}
-        panelClassName="left-1/2 -translate-x-1/2"
-      >
-        {(close) => <LocationsDropdown onNavigate={close} />}
-      </NavMenuItem>
-
-      <NavMenuItem
-        label="Resources"
-        isActive={pathname.startsWith("/resources")}
-        panelClassName="right-0"
-      >
-        {(close) => <ResourcesDropdown onNavigate={close} />}
-      </NavMenuItem>
+      {items.map((item) => (
+        <div
+          key={item.key}
+          onMouseEnter={() => setHovered(item.key)}
+          className="relative isolate px-3.5 xl:px-4"
+        >
+          {hovered === item.key && (
+            <motion.span
+              layoutId="nav-hover-pill"
+              aria-hidden="true"
+              transition={{ type: "spring", stiffness: 420, damping: 34 }}
+              className="absolute inset-x-0 inset-y-0.5 -z-10 rounded-full bg-black/5 dark:bg-white/10"
+            />
+          )}
+          {item.node}
+        </div>
+      ))}
     </nav>
   );
 }

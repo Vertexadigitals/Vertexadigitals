@@ -16,7 +16,7 @@ export const privacyContent: LegalPageContent = {
   h1: "Privacy Policy",
   lastUpdated: "June 21, 2026",
   intro:
-    "This Privacy Policy explains how Vertexa Digitals (\"we,\" \"us,\" or \"our\") collects, uses, discloses, and protects information when you visit vertexadigitals.com (the \"Site\") or engage us for digital services. We are committed to handling your personal information responsibly and in compliance with applicable data protection laws, including the General Data Protection Regulation (GDPR) for visitors and clients in the European Union, and the California Consumer Privacy Act (CCPA) for residents of California. By using our Site or engaging our services, you agree to the practices described in this policy. If you do not agree with any part of this policy, please do not use our Site or services.",
+    "This Privacy Policy explains how Vertexa Marketing (\"we,\" \"us,\" or \"our\") collects, uses, discloses, and protects information when you visit vertexamarketing.com (the \"Site\") or engage us for digital services. We are committed to handling your personal information responsibly and in compliance with applicable data protection laws, including the General Data Protection Regulation (GDPR) for visitors and clients in the European Union, and the California Consumer Privacy Act (CCPA) for residents of California. By using our Site or engaging our services, you agree to the practices described in this policy. If you do not agree with any part of this policy, please do not use our Site or services.",
   sections: [
     {
       heading: "Information We Collect",
@@ -54,7 +54,7 @@ export const privacyContent: LegalPageContent = {
     {
       heading: "Data Sharing and Third Parties",
       paragraphs: [
-        "We work with a limited number of third-party service providers to operate Vertexa Digitals, and we only share the information necessary for each provider to perform its function:",
+        "We work with a limited number of third-party service providers to operate Vertexa Marketing, and we only share the information necessary for each provider to perform its function:",
       ],
       list: [
         "Google Analytics — for understanding Site traffic and usage patterns",
@@ -108,7 +108,7 @@ export const privacyContent: LegalPageContent = {
     {
       heading: "International Data Transfers",
       paragraphs: [
-        "Vertexa Digitals is based in India, and the majority of our clients are located in the United States, United Kingdom, European Union, and Australia. This means your personal information may be transferred to, stored in, and processed in India and other countries where our service providers operate, which may have data protection laws different from those in your home country.",
+        "Vertexa Marketing is based in India, and the majority of our clients are located in the United States, United Kingdom, European Union, and Australia. This means your personal information may be transferred to, stored in, and processed in India and other countries where our service providers operate, which may have data protection laws different from those in your home country.",
         "Where required by applicable law — particularly for clients and visitors in the European Union — we take steps to ensure that any international transfer of personal information is conducted in a manner consistent with applicable data protection requirements, including reliance on service providers that maintain appropriate contractual and technical safeguards for cross-border data transfers.",
       ],
     },
@@ -152,7 +152,7 @@ export const privacyContent: LegalPageContent = {
     {
       heading: "Do Not Sell or Share My Personal Information",
       paragraphs: [
-        "Vertexa Digitals does not sell personal information, and we do not share personal information for cross-context behavioral advertising purposes, as those terms are defined under the CCPA and similar state privacy laws. If our practices change in the future, we will update this policy and provide the opt-out mechanisms required by applicable law before any such sharing begins.",
+        "Vertexa Marketing does not sell personal information, and we do not share personal information for cross-context behavioral advertising purposes, as those terms are defined under the CCPA and similar state privacy laws. If our practices change in the future, we will update this policy and provide the opt-out mechanisms required by applicable law before any such sharing begins.",
       ],
     },
     {
@@ -164,7 +164,7 @@ export const privacyContent: LegalPageContent = {
     {
       heading: "Contact Us About Privacy",
       paragraphs: [
-        "If you have questions about this Privacy Policy or wish to exercise any of the rights described above, contact us at privacy@vertexadigitals.com or info@vertexadigitals.com. We aim to respond to all privacy-related inquiries within 30 days.",
+        "If you have questions about this Privacy Policy or wish to exercise any of the rights described above, contact us at privacy@vertexamarketing.com or contact@vertexamarketing.com. We aim to respond to all privacy-related inquiries within 30 days.",
       ],
     },
   ],
@@ -174,18 +174,18 @@ export const termsContent: LegalPageContent = {
   h1: "Terms of Service",
   lastUpdated: "June 21, 2026",
   intro:
-    "These Terms of Service (\"Terms\") govern your engagement of Vertexa Digitals (\"we,\" \"us,\" or \"our\") for web development, mobile app development, SEO, performance marketing, branding and design, and content and social media services (collectively, the \"Services\"). By engaging us for any Service, signing a proposal, or otherwise instructing us to begin work, you (\"Client,\" \"you,\" or \"your\") agree to be bound by these Terms. Please read them carefully before engaging our Services, and contact us first if anything here is unclear.",
+    "These Terms of Service (\"Terms\") govern your engagement of Vertexa Marketing (\"we,\" \"us,\" or \"our\") for web development, mobile app development, SEO, performance marketing, branding and design, and content and social media services (collectively, the \"Services\"). By engaging us for any Service, signing a proposal, or otherwise instructing us to begin work, you (\"Client,\" \"you,\" or \"your\") agree to be bound by these Terms. Please read them carefully before engaging our Services, and contact us first if anything here is unclear.",
   sections: [
     {
       heading: "Acceptance of Terms",
       paragraphs: [
-        "These Terms apply to every engagement between Vertexa Digitals and a Client, whether initiated through a signed proposal, a written agreement, or any other form of authorization to begin work. If you engage us on behalf of a company or other entity, you represent that you have the authority to bind that entity to these Terms. If any specific written agreement between you and Vertexa Digitals conflicts with these Terms, the specific agreement will govern for that engagement.",
+        "These Terms apply to every engagement between Vertexa Marketing and a Client, whether initiated through a signed proposal, a written agreement, or any other form of authorization to begin work. If you engage us on behalf of a company or other entity, you represent that you have the authority to bind that entity to these Terms. If any specific written agreement between you and Vertexa Marketing conflicts with these Terms, the specific agreement will govern for that engagement.",
       ],
     },
     {
       heading: "Services Description",
       paragraphs: [
-        "Vertexa Digitals provides digital services across six core disciplines: web development, mobile app development, search engine optimization, performance marketing, branding and design, and content and social media marketing. The specific scope, deliverables, timeline, and pricing for any engagement will be defined in a separate proposal or statement of work, which is incorporated into these Terms by reference.",
+        "Vertexa Marketing provides digital services across six core disciplines: web development, mobile app development, search engine optimization, performance marketing, branding and design, and content and social media marketing. The specific scope, deliverables, timeline, and pricing for any engagement will be defined in a separate proposal or statement of work, which is incorporated into these Terms by reference.",
         "We reserve the right to decline any project that falls outside our expertise or that we determine, in good faith, we cannot deliver to our own standards. Acceptance of an engagement does not obligate us to accept future engagements from the same Client on the same terms.",
       ],
     },
@@ -202,7 +202,7 @@ export const termsContent: LegalPageContent = {
         "Designating a primary point of contact with authority to approve decisions on the Client's behalf",
       ],
       closingParagraph:
-        "Delays in providing feedback, materials, or access may result in corresponding delays to project timelines and milestones, for which Vertexa Digitals is not responsible.",
+        "Delays in providing feedback, materials, or access may result in corresponding delays to project timelines and milestones, for which Vertexa Marketing is not responsible.",
     },
     {
       heading: "Scope of Work and Change Requests",
@@ -229,7 +229,7 @@ export const termsContent: LegalPageContent = {
       heading: "Intellectual Property",
       paragraphs: [
         "Upon full payment for a project, the Client owns the final deliverables created specifically for that project, including custom code, designs, and content produced under the engagement, except as noted below.",
-        "Vertexa Digitals retains ownership of the following:",
+        "Vertexa Marketing retains ownership of the following:",
       ],
       list: [
         "Any pre-existing tools, frameworks, templates, or proprietary processes used in delivering the work",
@@ -254,43 +254,43 @@ export const termsContent: LegalPageContent = {
     {
       heading: "Limitation of Liability",
       paragraphs: [
-        "To the maximum extent permitted by applicable law, Vertexa Digitals' total liability for any claim arising from or related to an engagement will not exceed the total fees paid by the Client for the specific Service giving rise to the claim in the preceding three months.",
-        "In no event will Vertexa Digitals be liable for indirect, incidental, consequential, or punitive damages, including loss of profits, loss of data, or business interruption, even if advised of the possibility of such damages in advance.",
+        "To the maximum extent permitted by applicable law, Vertexa Marketing' total liability for any claim arising from or related to an engagement will not exceed the total fees paid by the Client for the specific Service giving rise to the claim in the preceding three months.",
+        "In no event will Vertexa Marketing be liable for indirect, incidental, consequential, or punitive damages, including loss of profits, loss of data, or business interruption, even if advised of the possibility of such damages in advance.",
       ],
     },
     {
       heading: "Indemnification",
       paragraphs: [
-        "The Client agrees to indemnify and hold Vertexa Digitals harmless from any claims, damages, or expenses arising from:",
+        "The Client agrees to indemnify and hold Vertexa Marketing harmless from any claims, damages, or expenses arising from:",
       ],
       list: [
         "The Client's breach of these Terms",
         "The Client's provision of inaccurate information or unauthorized materials, including content, images, or trademarks the Client does not have rights to use",
-        "The Client's misuse of deliverables provided by Vertexa Digitals",
+        "The Client's misuse of deliverables provided by Vertexa Marketing",
       ],
     },
     {
       heading: "Independent Contractor Relationship",
       paragraphs: [
-        "Vertexa Digitals is an independent contractor in its relationship with each Client, not an employee, agent, partner, or joint venturer. Nothing in these Terms creates an employment, partnership, or agency relationship between the parties, and neither party has the authority to bind the other to any third-party obligation without prior written consent.",
+        "Vertexa Marketing is an independent contractor in its relationship with each Client, not an employee, agent, partner, or joint venturer. Nothing in these Terms creates an employment, partnership, or agency relationship between the parties, and neither party has the authority to bind the other to any third-party obligation without prior written consent.",
       ],
     },
     {
       heading: "Non-Solicitation",
       paragraphs: [
-        "During an engagement and for 12 months afterward, the Client agrees not to directly solicit for hire any Vertexa Digitals team member who worked on the Client's project, without our prior written consent. This provision exists to protect the team and working relationships that make our model possible, not to restrict normal hiring outside that specific context.",
+        "During an engagement and for 12 months afterward, the Client agrees not to directly solicit for hire any Vertexa Marketing team member who worked on the Client's project, without our prior written consent. This provision exists to protect the team and working relationships that make our model possible, not to restrict normal hiring outside that specific context.",
       ],
     },
     {
       heading: "Assignment",
       paragraphs: [
-        "Neither party may assign or transfer its rights or obligations under these Terms without the prior written consent of the other party, except that Vertexa Digitals may assign these Terms in connection with a merger, acquisition, or sale of substantially all of its business, provided the assignee agrees to honor the terms of any active engagement.",
+        "Neither party may assign or transfer its rights or obligations under these Terms without the prior written consent of the other party, except that Vertexa Marketing may assign these Terms in connection with a merger, acquisition, or sale of substantially all of its business, provided the assignee agrees to honor the terms of any active engagement.",
       ],
     },
     {
       heading: "Notices",
       paragraphs: [
-        "Any formal notice required under these Terms must be sent in writing to the email address associated with the Client's engagement, or to info@vertexadigitals.com for notices to Vertexa Digitals. Notices are considered received on the next business day after being sent, unless the sending party receives an indication of delivery failure.",
+        "Any formal notice required under these Terms must be sent in writing to the email address associated with the Client's engagement, or to contact@vertexamarketing.com for notices to Vertexa Marketing. Notices are considered received on the next business day after being sent, unless the sending party receives an indication of delivery failure.",
       ],
     },
     {
@@ -303,13 +303,13 @@ export const termsContent: LegalPageContent = {
       heading: "Termination",
       paragraphs: [
         "Either party may terminate an ongoing engagement with 30 days' written notice for retainer-based services, or as specified in the relevant proposal for project-based engagements. Upon termination, the Client is responsible for payment of all fees for work completed and expenses incurred up to the termination date.",
-        "Vertexa Digitals reserves the right to suspend or terminate Services immediately in the event of non-payment or a material breach of these Terms by the Client that remains uncured after written notice.",
+        "Vertexa Marketing reserves the right to suspend or terminate Services immediately in the event of non-payment or a material breach of these Terms by the Client that remains uncured after written notice.",
       ],
     },
     {
       heading: "Dispute Resolution",
       paragraphs: [
-        "These Terms are governed by the laws of India. Any dispute arising from or relating to these Terms or an engagement with Vertexa Digitals will first be addressed through good-faith negotiation between the parties.",
+        "These Terms are governed by the laws of India. Any dispute arising from or relating to these Terms or an engagement with Vertexa Marketing will first be addressed through good-faith negotiation between the parties.",
         "If a resolution cannot be reached within 30 days, the dispute will be resolved through binding arbitration conducted in Udaipur, Rajasthan, India, in accordance with the Arbitration and Conciliation Act, with proceedings conducted in English. This clause does not prevent either party from seeking injunctive relief in a court of competent jurisdiction where legally necessary to prevent irreparable harm.",
       ],
     },
@@ -317,7 +317,7 @@ export const termsContent: LegalPageContent = {
       heading: "Severability and Entire Agreement",
       paragraphs: [
         "If any provision of these Terms is found to be unenforceable or invalid, that provision will be limited or eliminated to the minimum extent necessary, and the remaining provisions will continue in full force and effect.",
-        "These Terms, together with any signed proposal or statement of work, constitute the entire agreement between the Client and Vertexa Digitals regarding the Services, and supersede any prior agreements or understandings, whether written or oral, relating to the same subject matter.",
+        "These Terms, together with any signed proposal or statement of work, constitute the entire agreement between the Client and Vertexa Marketing regarding the Services, and supersede any prior agreements or understandings, whether written or oral, relating to the same subject matter.",
       ],
     },
     {
@@ -329,7 +329,7 @@ export const termsContent: LegalPageContent = {
     {
       heading: "Limitation Period for Claims",
       paragraphs: [
-        "Any claim arising out of or related to an engagement with Vertexa Digitals must be brought within one year after the claim first arose, regardless of any statute of limitations that might otherwise apply, except where applicable law prohibits such a limitation. This provision is intended to encourage prompt resolution of disputes while the relevant facts and context are still fresh for both parties.",
+        "Any claim arising out of or related to an engagement with Vertexa Marketing must be brought within one year after the claim first arose, regardless of any statute of limitations that might otherwise apply, except where applicable law prohibits such a limitation. This provision is intended to encourage prompt resolution of disputes while the relevant facts and context are still fresh for both parties.",
       ],
     },
     {
@@ -347,7 +347,7 @@ export const termsContent: LegalPageContent = {
     {
       heading: "Contact",
       paragraphs: [
-        "Questions about these Terms can be directed to info@vertexadigitals.com. We're happy to clarify any provision before you engage our Services, and we'd rather answer a question upfront than leave room for a misunderstanding later.",
+        "Questions about these Terms can be directed to contact@vertexamarketing.com. We're happy to clarify any provision before you engage our Services, and we'd rather answer a question upfront than leave room for a misunderstanding later.",
       ],
     },
   ],

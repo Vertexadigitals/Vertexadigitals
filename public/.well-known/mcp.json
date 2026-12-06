@@ -1,14 +1,14 @@
 {
   "schema_version": "v1",
-  "name": "Vertexa Digitals",
-  "description": "Contact and inquiry tools for Vertexa Digitals digital agency — web development, SEO, mobile apps, performance marketing, branding, and content marketing.",
-  "logo_url": "https://vertexadigitals.com/logo.png",
-  "contact_email": "info@vertexadigitals.com",
-  "legal_info_url": "https://vertexadigitals.com/privacy",
+  "name": "Vertexa Marketing",
+  "description": "Contact and inquiry tools for Vertexa Marketing digital agency — web development, SEO, mobile apps, performance marketing, branding, and content marketing.",
+  "logo_url": "https://vertexamarketing.com/logo.png",
+  "contact_email": "contact@vertexamarketing.com",
+  "legal_info_url": "https://vertexamarketing.com/privacy",
   "tools": [
     {
       "name": "submit_contact",
-      "description": "Submit a project inquiry or contact request to Vertexa Digitals. Use this to reach out about web development, SEO, mobile apps, performance marketing, branding, or content marketing services.",
+      "description": "Submit a project inquiry or contact request to Vertexa Marketing. Use this to reach out about web development, SEO, mobile apps, performance marketing, branding, or content marketing services.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -61,7 +61,7 @@
     },
     {
       "name": "submit_quote_request",
-      "description": "Submit a quick quote request to Vertexa Digitals for a specific digital service.",
+      "description": "Submit a quick quote request to Vertexa Marketing for a specific digital service.",
       "inputSchema": {
         "type": "object",
         "properties": {

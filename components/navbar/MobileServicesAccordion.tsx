@@ -25,7 +25,7 @@ export function MobileServicesAccordion() {
             <div className="flex items-center justify-between rounded-lg pr-1">
               <SheetClose
                 render={<Link href={service.href} />}
-                className="flex-1 py-2 text-sm text-neutral-700 transition-colors hover:text-black"
+                className="flex-1 py-2 text-sm text-neutral-700 transition-colors hover:text-black dark:text-neutral-300 dark:hover:text-white"
               >
                 {service.label}
               </SheetClose>
@@ -36,7 +36,7 @@ export function MobileServicesAccordion() {
                 }
                 aria-expanded={isOpen}
                 aria-label={`Toggle ${service.label} sub-services`}
-                className="rounded-md p-2 text-neutral-500 hover:text-black"
+                className="rounded-md p-2 text-neutral-500 hover:text-black dark:hover:text-white"
               >
                 <ChevronDown
                   className={cn(
@@ -66,7 +66,7 @@ export function MobileServicesAccordion() {
                             href={`/services/${subService.parentSlug}/${subService.slug}`}
                           />
                         }
-                        className="rounded-lg px-2 py-2 text-sm text-neutral-600 transition-colors hover:text-black"
+                        className="rounded-lg px-2 py-2 text-sm text-neutral-600 transition-colors hover:text-black dark:text-neutral-400 dark:hover:text-white"
                       >
                         {subService.hero.eyebrow}
                       </SheetClose>

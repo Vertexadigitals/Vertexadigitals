@@ -13,10 +13,10 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata: Metadata = generateSeoMetadata({
   title: "Digital Marketing Insights & Resources",
   description:
-    "Resources and insights from Vertexa Digitals — a growing blog and case study library, built deliberately rather than rushed out to hit a quota.",
+    "Resources and insights from Vertexa Marketing — a growing blog and case study library, built deliberately rather than rushed out to hit a quota.",
   canonical: "/resources",
   keywords: [
-    "vertexa digitals resources",
+    "vertexa marketing resources",
     "digital agency blog",
     "digital marketing case studies",
     "SEO insights",
@@ -30,7 +30,7 @@ export default function ResourcesPage() {
   const webPageSchema = getWebPageSchema({
     name: "Resources & Insights",
     description:
-      "A growing collection of writing and client work from the Vertexa Digitals team.",
+      "A growing collection of writing and client work from the Vertexa Marketing team.",
     url: pageUrl,
   });
 

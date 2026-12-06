@@ -7,11 +7,11 @@ export function AuthorBio() {
       <p className="text-xs font-semibold tracking-widest text-neutral-500 uppercase">
         Written by{" "}
         <Link href="/" className="underline underline-offset-2 hover:text-neutral-700">
-          Vertexa Digitals
+          Vertexa Marketing
         </Link>
       </p>
       <p className="mt-3 text-sm leading-relaxed text-neutral-600">
-        Vertexa Digitals is a senior-led digital agency serving ambitious
+        Vertexa Marketing is a senior-led digital agency serving ambitious
         brands across the US, UK, EU, and Australia — web development, SEO,
         performance marketing, branding, and content, handled by founders,
         not account managers. This article reflects the same thinking we

@@ -11,14 +11,14 @@ export type ServiceLink = NavLink & {
 };
 
 export const siteConfig = {
-  name: "Vertexa Digitals",
+  name: "Vertexa Marketing",
   tagline: "Your complete digital growth partner.",
   description:
     "We partner with ambitious brands to design, build, and grow digital experiences that perform.",
-  url: "https://vertexadigitals.com",
+  url: "https://vertexamarketing.com",
   logo: {
     src: "/logo.png",
-    alt: "Vertexa Digitals",
+    alt: "Vertexa Marketing",
   },
   nav: [
     { label: "Home", href: "/" },
@@ -89,26 +89,26 @@ export const siteConfig = {
     href: "/contact",
   } satisfies NavLink,
   contact: {
-    email: "info@vertexadigitals.com",
-    website: "vertexadigitals.com",
-    websiteUrl: "https://vertexadigitals.com",
+    email: "contact@vertexamarketing.com",
+    website: "vertexamarketing.com",
+    websiteUrl: "https://vertexamarketing.com",
   },
   social: {
     facebook: {
-      label: "facebook.com/VertexaDigitals",
-      href: "https://www.facebook.com/people/Vertexa-Digitals/61590994481581/",
+      label: "facebook.com/vertexaagency",
+      href: "https://www.facebook.com/vertexaagency/",
     },
     instagram: {
-      label: "@vertexadigitals",
-      href: "https://www.instagram.com/vertexadigitals/",
+      label: "@vertexa_marketing",
+      href: "https://www.instagram.com/vertexa_marketing/",
     },
     linkedin: {
-      label: "linkedin.com/company/vertexa-digitals-agency",
-      href: "https://www.linkedin.com/company/vertexa-digitals-agency/",
+      label: "linkedin.com/company/vertexamarketing",
+      href: "https://www.linkedin.com/company/vertexamarketing",
     },
     twitter: {
-      label: "@vertexadigitals",
-      href: "https://x.com/vertexadigitals",
+      label: "@vertexaagency",
+      href: "https://x.com/vertexaagency",
     },
   },
   legal: [

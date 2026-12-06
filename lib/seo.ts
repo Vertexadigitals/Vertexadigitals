@@ -12,7 +12,7 @@ type GenerateSeoMetadataParams = {
 
 // Builds a complete Next.js Metadata object for a single page from a small
 // set of inputs. The plain `title` here is intentional: the root layout sets
-// a `title.template`, so Next.js appends " | Vertexa Digitals" to it
+// a `title.template`, so Next.js appends " | Vertexa Marketing" to it
 // automatically for the <title> tag. OpenGraph/Twitter titles don't follow
 // that template, so they're suffixed manually below.
 export function generateSeoMetadata({
@@ -25,7 +25,7 @@ export function generateSeoMetadata({
 }: GenerateSeoMetadataParams): Metadata {
   const url = new URL(canonical, siteConfig.url).toString();
   const imageUrl = new URL(ogImage, siteConfig.url).toString();
-  // Avoids "X | Vertexa Digitals | Vertexa Digitals" when a caller (e.g. the
+  // Avoids "X | Vertexa Marketing | Vertexa Marketing" when a caller (e.g. the
   // homepage) passes an already-branded title instead of a short page title.
   const fullTitle = title.includes(siteConfig.name)
     ? title

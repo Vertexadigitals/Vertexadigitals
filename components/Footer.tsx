@@ -1,6 +1,11 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Mail } from "lucide-react";
+
+import { cn } from "@/lib/utils";
 
 import { siteConfig } from "@/lib/site-config";
 import { industries } from "@/lib/industries-content";
@@ -41,9 +46,9 @@ function XIcon({ className }: { className?: string }) {
 }
 
 const linkClassName =
-  "block text-sm text-neutral-600 transition-colors duration-150 hover:text-neutral-900";
+  "block text-sm text-neutral-600 transition-colors duration-150 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white";
 
-const headingClassName = "text-base font-semibold text-neutral-900";
+const headingClassName = "text-base font-semibold text-neutral-900 dark:text-white";
 
 const ourServicesLinks = siteConfig.services.map((service) => ({
   label: service.name,
@@ -96,8 +101,16 @@ const socialLinks = [
 ];
 
 export function Footer() {
+  // Dark on the home page (which is fully dark); light everywhere else.
+  const isHome = usePathname() === "/";
+
   return (
-    <footer className="border-t border-neutral-200 bg-white text-black">
+    <footer
+      className={cn(
+        "relative overflow-hidden border-t border-neutral-200 bg-white text-black dark:border-white/10 dark:bg-black dark:text-white",
+        isHome && "dark"
+      )}
+    >
       <div className="mx-auto max-w-7xl px-6 pt-20 pb-12 sm:px-8">
         <div className="grid grid-cols-1 gap-10 pb-16 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
           <div className="sm:col-span-2 lg:col-span-1">
@@ -110,17 +123,17 @@ export function Footer() {
                 className="h-14 w-14 object-contain"
               />
               <span className="flex flex-col leading-none">
-                <span className="font-serif text-2xl font-semibold tracking-tight text-neutral-900">
+                <span className="font-serif text-2xl font-semibold tracking-tight text-neutral-900 dark:text-white">
                   Vertexa
                 </span>
-                <span className="mt-1.5 ml-px text-[11px] font-medium tracking-[0.25em] text-neutral-500 uppercase">
-                  Digitals
+                <span className="mt-1.5 ml-px text-[11px] font-medium tracking-[0.25em] text-neutral-500 uppercase dark:text-neutral-400">
+                  Marketing
                 </span>
               </span>
             </Link>
 
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-neutral-600">
-              Vertexa Digitals is a premium digital agency built for ambitious
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+              Vertexa Marketing is a premium digital agency built for ambitious
               global brands. Senior-led web, mobile, SEO, and growth marketing
               — to international standards, with measurable outcomes.
             </p>
@@ -131,7 +144,7 @@ export function Footer() {
               </p>
               <a
                 href={`mailto:${siteConfig.contact.email}`}
-                className="flex items-center gap-2 text-sm font-medium text-neutral-900 underline-offset-4 transition-colors hover:text-black hover:underline"
+                className="flex items-center gap-2 text-sm font-medium text-neutral-900 underline-offset-4 transition-colors hover:text-black hover:underline dark:text-white dark:hover:text-neutral-300"
               >
                 <Mail className="size-4" aria-hidden="true" />
                 {siteConfig.contact.email}
@@ -145,10 +158,10 @@ export function Footer() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Vertexa Digitals on ${label}`}
-                  className="rounded-lg bg-neutral-100 p-2.5 transition-colors hover:bg-neutral-200"
+                  aria-label={`Vertexa Marketing on ${label}`}
+                  className="rounded-lg bg-neutral-100 p-2.5 transition-colors hover:bg-neutral-200 dark:border dark:border-white/10 dark:bg-white/5 dark:hover:border-white/30 dark:hover:bg-white/10"
                 >
-                  <Icon className="h-4.5 w-4.5 text-neutral-700" />
+                  <Icon className="h-4.5 w-4.5 text-neutral-700 dark:text-neutral-300" />
                 </a>
               ))}
             </div>
@@ -207,7 +220,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col items-center gap-4 border-t border-neutral-200 pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col items-center gap-4 border-t border-neutral-200 pt-8 sm:flex-row dark:border-white/10 sm:items-center sm:justify-between">
           <p className="text-sm text-neutral-500">
             © {new Date().getFullYear()} {siteConfig.name}. All rights
             reserved.
@@ -217,12 +230,12 @@ export function Footer() {
               <span key={item.href} className="flex items-center gap-4">
                 <Link
                   href={item.href}
-                  className="text-sm text-neutral-500 transition-colors hover:text-black"
+                  className="text-sm text-neutral-500 transition-colors hover:text-black dark:hover:text-white"
                 >
                   {item.label}
                 </Link>
                 {index < siteConfig.legal.length - 1 && (
-                  <span className="text-neutral-300" aria-hidden="true">
+                  <span className="text-neutral-300 dark:text-neutral-700" aria-hidden="true">
                     |
                   </span>
                 )}
@@ -231,6 +244,14 @@ export function Footer() {
           </div>
         </div>
       </div>
+
+      {isHome && (
+        <div aria-hidden="true" className="pointer-events-none select-none">
+          <p className="-mb-[0.18em] text-center font-serif text-[22vw] leading-none font-medium tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.14)]">
+            Vertexa
+          </p>
+        </div>
+      )}
     </footer>
   );
 }

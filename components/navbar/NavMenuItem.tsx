@@ -6,6 +6,7 @@ import { ChevronDown } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useHoverDelay } from "@/hooks/useHoverDelay";
+import { ActiveDot } from "@/components/navbar/ActiveDot";
 
 type NavMenuItemProps = {
   label: string;
@@ -100,7 +101,12 @@ export function NavMenuItem({
         onKeyDown={onTriggerKeyDown}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="group relative flex items-center gap-1 py-2 text-sm font-medium text-neutral-700 transition-colors hover:text-black"
+        className={cn(
+          "relative flex items-center gap-1 py-2 text-sm font-medium transition-colors",
+          isActive || open
+            ? "text-black dark:text-white"
+            : "text-neutral-600 hover:text-black dark:text-neutral-400 dark:hover:text-white"
+        )}
       >
         {label}
         <ChevronDown
@@ -110,12 +116,7 @@ export function NavMenuItem({
           )}
           aria-hidden="true"
         />
-        <span
-          className={cn(
-            "absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-black transition-transform duration-300 ease-out group-hover:scale-x-100",
-            isActive && "scale-x-100"
-          )}
-        />
+        <ActiveDot active={isActive} />
       </button>
 
       <AnimatePresence>
@@ -129,16 +130,21 @@ export function NavMenuItem({
             onMouseEnter={handleOpen}
             onMouseLeave={handleClose}
             onKeyDown={onPanelKeyDown}
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
+            initial={{ opacity: 0, y: -10, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.98 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
-              "absolute top-full z-50 pt-3",
+              "absolute top-full z-50 pt-5",
               panelClassName
             )}
           >
-            <div className="rounded-2xl border border-neutral-200/60 bg-white p-6 shadow-2xl shadow-black/10">
+            <div className="relative overflow-hidden rounded-3xl border border-neutral-200 bg-white p-3 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.25)] dark:border-white/10 dark:bg-neutral-950 dark:shadow-[0_30px_80px_-10px_rgba(0,0,0,0.9)]">
+              {/* Hairline highlight along the top edge */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-12 top-0 h-px bg-linear-to-r from-transparent via-black/15 to-transparent dark:via-white/30"
+              />
               {children(closeImmediately)}
             </div>
           </motion.div>
