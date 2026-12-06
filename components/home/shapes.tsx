@@ -109,7 +109,7 @@ export function Stars({
       {stars.map((s, i) => (
         <span
           key={i}
-          className="absolute animate-twinkle rounded-full bg-white shadow-[0_0_10px_2px_rgba(255,255,255,0.7)] motion-reduce:animate-none"
+          className="star"
           style={{
             left: `${s.left.toFixed(2)}%`,
             top: `${s.top.toFixed(2)}%`,

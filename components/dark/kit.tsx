@@ -29,6 +29,7 @@ export const solidPillClass =
 export type LinkAction = { label: string; href: string };
 
 const rise = "animate-rise motion-reduce:animate-none";
+const settle = "animate-settle motion-reduce:animate-none";
 const delay = (s: number): React.CSSProperties => ({ animationDelay: `${s}s` });
 
 /**
@@ -69,7 +70,7 @@ export function DarkHero({
           )}
           <h1
             id={id}
-            className={`${rise} mt-7 text-4xl leading-[1.05] font-light tracking-tight text-white sm:text-5xl lg:text-6xl`}
+            className={`${settle} mt-7 text-4xl leading-[1.05] font-light tracking-tight text-white sm:text-5xl lg:text-6xl`}
             style={delay(0.15)}
           >
             {title}
@@ -77,7 +78,7 @@ export function DarkHero({
           {description && (
             <div
               className={cn(
-                rise,
+                settle,
                 "mt-6 text-base leading-relaxed text-neutral-400 sm:text-lg",
                 visual ? "max-w-xl" : "mx-auto max-w-3xl"
               )}

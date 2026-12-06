@@ -15,6 +15,7 @@ type BlogHeroProps = {
 };
 
 const rise = "animate-rise motion-reduce:animate-none";
+const settle = "animate-settle motion-reduce:animate-none";
 
 export function BlogHero({ blog }: BlogHeroProps) {
   return (
@@ -28,14 +29,14 @@ export function BlogHero({ blog }: BlogHeroProps) {
         </span>
 
         <h1
-          className={`${rise} mt-7 text-4xl leading-[1.08] font-light tracking-tight text-white sm:text-5xl lg:text-6xl`}
+          className={`${settle} mt-7 text-4xl leading-[1.08] font-light tracking-tight text-white sm:text-5xl lg:text-6xl`}
           style={{ animationDelay: "0.1s" }}
         >
           {blog.hero.title}
         </h1>
 
         <p
-          className={`${rise} mx-auto mt-6 max-w-2xl text-base leading-relaxed text-neutral-400 sm:text-lg`}
+          className={`${settle} mx-auto mt-6 max-w-2xl text-base leading-relaxed text-neutral-400 sm:text-lg`}
           style={{ animationDelay: "0.2s" }}
         >
           {blog.hero.subtitle}

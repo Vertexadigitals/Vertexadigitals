@@ -495,8 +495,8 @@ export const blogPosts: BlogPost[] = [
 
     relatedService: "/services/performance-marketing",
     relatedBlogs: [
+      "linkedin-ads-b2b-lead-generation-2026",
       "choose-web-development-agency",
-      "website-cost-2026",
       "technical-seo-audit-checklist-2026",
     ],
 
@@ -947,7 +947,7 @@ export const blogPosts: BlogPost[] = [
     relatedService: "/services/web-development",
     relatedBlogs: [
       "website-cost-2026",
-      "performance-marketing-playbook-2026",
+      "shopify-vs-custom-ecommerce-development",
       "technical-seo-audit-checklist-2026",
     ],
 
@@ -1376,8 +1376,8 @@ export const blogPosts: BlogPost[] = [
     relatedService: "/services/web-development",
     relatedBlogs: [
       "choose-web-development-agency",
-      "performance-marketing-playbook-2026",
-      "technical-seo-audit-checklist-2026",
+      "shopify-vs-custom-ecommerce-development",
+      "mobile-app-development-cost-2026",
     ],
 
     finalCta: {
@@ -2677,7 +2677,7 @@ export const blogPosts: BlogPost[] = [
     relatedBlogs: [
       "technical-seo-audit-checklist-2026",
       "international-seo-guide",
-      "performance-marketing-playbook-2026",
+      "linkedin-ads-b2b-lead-generation-2026",
     ],
 
     finalCta: {

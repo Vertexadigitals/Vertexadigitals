@@ -14,6 +14,7 @@ const bottomLinks = [
 // Entrance animations are CSS (`animate-rise` + per-element delay), so
 // they play on first paint without waiting for hydration.
 const rise = "animate-rise motion-reduce:animate-none";
+const settle = "animate-settle motion-reduce:animate-none";
 const delay = (s: number): React.CSSProperties => ({ animationDelay: `${s}s` });
 
 const pill =
@@ -31,13 +32,13 @@ export function Hero() {
         <div className="relative z-10 max-w-xl">
           <h1 id="hero-heading" className="font-light tracking-tight text-white">
             <span
-              className={`${rise} block text-5xl leading-[1.05] sm:text-6xl lg:text-7xl`}
+              className={`${settle} block text-5xl leading-[1.05] sm:text-6xl lg:text-7xl`}
               style={delay(0.1)}
             >
               Digital Agency
             </span>
             <span
-              className={`${rise} mt-3 block text-2xl text-neutral-200 sm:text-3xl`}
+              className={`${settle} mt-3 block text-2xl text-neutral-200 sm:text-3xl`}
               style={delay(0.25)}
             >
               Built for Ambitious Global Brands
@@ -45,7 +46,7 @@ export function Hero() {
           </h1>
 
           <p
-            className={`${rise} mt-7 max-w-md text-sm leading-relaxed text-neutral-400`}
+            className={`${settle} mt-7 max-w-md text-sm leading-relaxed text-neutral-400`}
             style={delay(0.4)}
           >
             We design, build, and scale digital experiences for ambitious

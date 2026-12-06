@@ -70,6 +70,7 @@ const CHECKS = [
 ];
 
 const rise = "animate-rise motion-reduce:animate-none";
+const settle = "animate-settle motion-reduce:animate-none";
 const delay = (s: number): React.CSSProperties => ({ animationDelay: `${s}s` });
 
 const auditUrl = `${siteConfig.url}/audit`;
@@ -77,11 +78,13 @@ const auditUrl = `${siteConfig.url}/audit`;
 const auditSchemas = [
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    // Service, not WebApplication/SoftwareApplication: Google requires
+    // aggregateRating or review on those, and we have none to show.
+    "@type": "Service",
     name: "Free Website Audit",
+    serviceType: "Website audit",
     url: auditUrl,
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Any",
+    areaServed: ["US", "GB", "EU", "AU"],
     description:
       "Free website audit powered by Google PageSpeed Insights: performance, SEO, accessibility, best practices, and Core Web Vitals.",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -112,14 +115,14 @@ export default function AuditPage() {
 
             <h1
               id="audit-hero-heading"
-              className={`${rise} mt-7 text-5xl leading-[1.05] font-light tracking-tight text-white sm:text-6xl`}
+              className={`${settle} mt-7 text-5xl leading-[1.05] font-light tracking-tight text-white sm:text-6xl`}
               style={delay(0.15)}
             >
               Free Website Performance Audit
             </h1>
 
             <p
-              className={`${rise} mt-6 max-w-lg text-base leading-relaxed text-neutral-400`}
+              className={`${settle} mt-6 max-w-lg text-base leading-relaxed text-neutral-400`}
               style={delay(0.3)}
             >
               Get a personalised report in under 2 minutes. Discover what&apos;s

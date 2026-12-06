@@ -122,6 +122,9 @@
    ------------------------------------------------------------------ */
 @theme {
   --animate-rise: rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* Hero headings/intros: motion only, never invisible, so they count as
+     the first contentful (and largest) paint straight away. */
+  --animate-settle: settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-marquee: marquee 45s linear infinite;
   --animate-drift: drift 22s ease-in-out infinite alternate;
   --animate-drift-slow: drift 30s ease-in-out infinite alternate-reverse;
@@ -244,6 +247,14 @@
       filter: blur(0);
     }
   }
+  @keyframes settle {
+    from {
+      transform: translateY(0.3em);
+    }
+    to {
+      transform: none;
+    }
+  }
   @keyframes marquee {
     from {
       transform: translateX(0);
@@ -279,6 +290,19 @@
     linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
   background-size: 72px 72px;
+}
+
+/* One twinkling star in <Stars>. A single short class instead of a long
+   utility list repeated on every star keeps the page HTML lean. */
+@utility star {
+  position: absolute;
+  border-radius: 9999px;
+  background-color: #fff;
+  box-shadow: 0 0 10px 2px rgb(255 255 255 / 0.7);
+  animation: var(--animate-twinkle);
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 }
 
 /* Film-grain overlay — keeps large black areas from looking flat. */
